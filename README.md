@@ -1,7 +1,8 @@
 # Packages (`aelum-package-installer`)
 
 A package manager for the Aelum desktop: GTK4/libadwaita, one Rust crate.
-Five pages over one in-memory model of pacman's on-disk state:
+Binary `aelum-package-installer`, app ID `aelum.packageinstaller.Packages`.
+Six pages over one in-memory model of pacman's on-disk state:
 
 - **Installed** — the packages the user chose (`%REASON%`, the `-Qe` view),
   each removable with its orphaned dependencies; the confirmation shows what
@@ -49,9 +50,9 @@ proving new apps can reach installed users through the repo.
 sudo pacman -S aelum-package-installer   # on any Aelum install (repo is pre-trusted)
 ```
 
-It is listed in `live-iso/packages.x86_64` too: the ISO build resolves `[aelum]`,
-bakes the result into the offline mirror, and fresh installs ship it preinstalled.
-Updates still come from the repo.
+It is also listed in the live ISO's package list: the ISO build resolves
+`[aelum]`, bakes the result into the offline mirror, and fresh installs ship it
+preinstalled. Updates still come from the repo.
 
 ## Commands
 
@@ -61,14 +62,39 @@ cargo test -- --ignored                   # real host + real AUR: pacman -Qqe/-Q
                                           # base-devel metapackage, the live RPC format
 cargo clippy --all-targets                # must stay at 0 warnings
 cargo run                                 # GUI (reads the host's /var/lib/pacman)
-./scripts/build-pkg.sh [--no-sign]        # Arch package + checksum + GPG .sig → dist/
-../repo/publish-repo.sh dist/<pkg>        # publish to [aelum]
-./scripts/bump-version.sh X.Y.Z [--changes "..."]   # release: bump, commit, publish, prune
+./scripts/build-pkg.sh [--no-sign]        # Arch package + sha256 + GPG .asc → dist/
+./scripts/publish-repo.sh dist/<pkg>      # publish to [aelum]
+./scripts/test-publish-repo.sh            # offline repo-publisher fixture
+./scripts/bump-version.sh X.Y.Z [--changes "..."]   # release: bump, sign, publish, prune
 ```
 
-The real-install checks belong to the QEMU guest (`make -C docker test-boot`,
-install the package from disk) — see the workspace `AGENTS.md`.
+The real-install checks belong to the QEMU guest (`make -C aelum-docker test-boot`,
+install the package from disk) — see `AGENTS.md`.
+
+## Release
+
+Everything for a signed release lives in this repo — there is no sibling
+repository to clone; the only local file is the gitignored `release.env`. See
+[`docs/release.md`](docs/release.md) for the full runbook.
+
+```bash
+cp release.env.example release.env   # signing key + R2 credentials, see file
+./scripts/bump-version.sh 0.9.0 --changes "What changed" [--changes "…"]
+```
+
+One command cuts a full GPG-signed release: bumps `Cargo.toml`, `Cargo.lock`,
+`packaging/PKGBUILD` and the AppStream metainfo release list; gates on
+`cargo test` and zero-warning `cargo clippy`; makes a GPG-signed release commit
+and signed annotated tag `v<ver>`; pushes both; builds and GPG-signs the Arch
+package and its checksum; publishes to the `[aelum]` repository with the
+built-in `publish-repo.sh`; attaches the signed artifacts to the GitHub
+release; and deletes the superseded package from R2 only after the new
+repository database verifies.
+
+Publishing needs a filled `release.env` (release signing key + R2 credentials),
+an authenticated `gh` CLI, and `rclone`; `--no-push` and `--no-publish` are
+rehearsal stops, and `--keep-old` leaves the previous package on R2.
 
 ## License
 
-GPL-3.0 (`LICENSE`).
+GPL-3.0-only (`LICENSE`).

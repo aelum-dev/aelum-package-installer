@@ -11,7 +11,7 @@
     <name>Aelum</name>
   </developer>
   <url type="homepage">https://aelum.dev</url>
-  <url type="bugtracker">https://github.com/aelum-dev/package-installer/issues</url>
+  <url type="bugtracker">https://github.com/aelum-dev/aelum-package-installer/issues</url>
   <content_rating type="oars-1.1"/>
   <description>
     <p>Shows the packages this system chose — not their dependency trees —
@@ -30,7 +30,7 @@
   </categories>
   <launchable type="desktop-id">aelum.packageinstaller.Packages.desktop</launchable>
   <provides>
-    <binary>package-installer</binary>
+    <binary>aelum-package-installer</binary>
   </provides>
   <releases>
     <release version="0.8.1" date="2026-11-20">

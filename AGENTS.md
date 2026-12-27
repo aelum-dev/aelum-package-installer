@@ -1,12 +1,12 @@
 # AGENTS.md — working notes for coding agents
 
 A package manager for the Aelum desktop: GTK4 + libadwaita, one Rust crate.
-Binary `package-installer`, app ID `aelum.packageinstaller.Packages`, Arch
+Binary `aelum-package-installer`, app ID `aelum.packageinstaller.Packages`, Arch
 package `aelum-package-installer`. It reads pacman's on-disk state directly and
 shells out only for transactions.
 
 **Distribution channel: the `[aelum]` repository** — published with
-`../repo/publish-repo.sh`, installed on installed systems with `pacman -S`. The channel
+`scripts/publish-repo.sh`, installed on systems with `pacman -S`. The channel
 is proven, so the package is also listed in the installer's
 `installdesktop.DesktopPackages`: the ISO build resolves `[aelum]` alongside the mirrors (that list
 is what the offline mirror is built from, together with the live profile's), bakes it in, and fresh
@@ -14,9 +14,9 @@ installs ship it preinstalled. Updates still come from the repo.
 
 ## Read these first
 
-- `../AGENTS.md` → the `package-installer/` section, for how this repo fits the
-  distro (polkit pattern, the repo channel, the QEMU test guest).
-- `../repo/REPO.md` — the `[aelum]` repo: publisher runbook, R2/pacman caveats.
+- `docs/release.md` — the signed release runbook, `release.env`, and the
+  `[aelum]` repository publisher.
+- `README.md` — what the app is and the build/test commands.
 
 ## Layout, and the one hard rule
 
@@ -26,8 +26,9 @@ installs ship it preinstalled. Updates still come from the repo.
   one, and the age past which it stops meaning anything (`MAX_AGE`, 10 min).
   **No GTK, no network, no process.**
 - `src/countries.rs` — the mirror countries: the table (the installer's
-  region table reduced to code+name, pinned to it by an ignored parity test),
-  the fuzzy search the mirror picker runs, and which country a system's own
+  region table reduced to code+name, pinned to it by an ignored parity test
+  that reads `AELUM_INSTALLER_DIR`), the fuzzy search the mirror picker runs,
+  and which country a system's own
   mirrorlist and locale files point at. **No GTK, no process, no file reads**
   — callers hand the text in, so the chain is testable without an installed
   system.
@@ -63,7 +64,7 @@ installs ship it preinstalled. Updates still come from the repo.
   one module per page, `dialog`/`txnlog`/`fileopen`/`mirrors` the dialogs (all shown
   through `Ui::present_dialog`: over the window, or alone as a popup — the
   double-click shape), `dnd` the window's drop target (dropping a package file
-  opens the file-open flow, the video-player's shape).
+  opens the file-open flow, the shared desktop shape).
 
 The pure modules hold every decision and carry the tests; a page builds
 rows from what `Model` returns and never classifies anything itself. That is
@@ -710,10 +711,11 @@ cargo test -- --ignored                    # real Arch host + live AUR: pacman -
 cargo clippy --all-targets                 # must stay at 0 warnings
 cargo run                                  # GUI. Reads work from a source tree; transactions
                                            # need the packaged helper (see below)
-./scripts/build-pkg.sh [--no-sign]         # Arch package + sha256 + GPG .asc → dist/
-./scripts/bump-version.sh X.Y.Z [--changes "…"]   # bump all version files, test+clippy gate,
-                                                 # commit, push, build, publish, prune the old pkg
-../repo/publish-repo.sh dist/<pkg>.pkg.tar.zst    # publish one artifact by hand
+./scripts/build-pkg.sh [--no-sign]         # Arch package + sha256 + GPG .asc/.sha256.asc → dist/
+./scripts/publish-repo.sh dist/<pkg>       # publish one artifact by hand
+./scripts/test-publish-repo.sh             # offline repo-publisher fixture (no root/network/R2)
+./scripts/bump-version.sh X.Y.Z [--changes "…"]   # full signed release: bump, test, commit,
+                                                 # tag, package, publish, GitHub, prune
 ```
 
 - `build-pkg.sh` tars **`git ls-files`**: uncommitted code literally cannot ship,
@@ -726,16 +728,12 @@ cargo run                                  # GUI. Reads work from a source tree;
   catalogs and a glyph change, and its changelog named only the glyph. The
   `--changes` text becomes the metainfo entry *and* the Release notes, so one
   thin bullet understates the release in both places at once.
-- `bump-version.sh` needs a clean tracked tree and **does not tag**. Tag by hand
-  after it runs, matching video-player:
-  `git tag -a vX.Y.Z -m "aelum-package-installer X.Y.Z" && git push origin vX.Y.Z`.
-- Then publish the tag as a **GitHub Release with notes**:
-  `gh release create vX.Y.Z --title "aelum-package-installer X.Y.Z" --notes "<the --changes bullets>"`.
-  A tag's annotation is invisible on GitHub — the tag list never shows it, and
-  descriptions live on Releases. The notes are the same bullets passed to
-  `--changes` (they are already the metainfo changelog: one text, reused). The
-  Release is the human-facing changelog; the installable artifact still ships
-  through the `[aelum]` repo, never GitHub.
+- `bump-version.sh` needs a clean tracked tree and makes the GPG-signed release
+  commit and annotated signed tag `vX.Y.Z`, pushes both, builds and GPG-signs
+  the package and checksum, publishes to `[aelum]`, creates the GitHub release
+  with the signed artifacts, and prunes the superseded package from R2.
+  `--no-push`, `--no-publish`, `--keep-old` and `--no-test` are the rehearsal
+  knobs; see `docs/release.md`.
 - AppStream edits are worth validating: `appstreamcli validate data/*.metainfo.xml`
   (a `<ul>` must sit inside `<description>`; `<summary>` is not valid in `<release>`).
 - A wrong changelog in an already **published** package is fixed by editing that
@@ -748,14 +746,15 @@ cargo run                                  # GUI. Reads work from a source tree;
 - Run from source and the packaged helper is absent, so `auto_check` skips itself
   and every transaction refuses with a toast — that is the designed behaviour, not
   a bug to fix. Dogfooding needs `sudo pacman -U dist/…`.
-- Smoke-testing an unpublished build on the VM: `make -C ../docker install-pkg
-  PKG=dist/<pkg>.pkg.tar.zst` boots the live ISO, installs that artifact into the system on the
-  test disk, and leaves the disk first in the boot order, so `make -C ../docker run-disk` opens the
-  desktop it belongs to. A `pkgrel` bump is enough to name the test artifact beside the published
-  one — put `pkgrel` back to 1 afterwards so the next version bump does not inherit it.
+- Smoke-testing an unpublished build on the VM: in the `aelum-docker` repo's QEMU
+  harness, `make install-pkg PKG=dist/<pkg>.pkg.tar.zst` boots the live ISO,
+  installs that artifact into the system on the test disk, and leaves the disk
+  first in the boot order, so `make run-disk` opens the desktop it belongs to. A
+  `pkgrel` bump is enough to name the test artifact beside the published one —
+  put `pkgrel` back to 1 afterwards so the next version bump does not inherit it.
 - The published DB is **not** edge-cached (`cf-cache-status: DYNAMIC`, no `Cache-Control`/`Age`,
   measured 2026-11-18), so a fresh publish is visible to the next `pacman -Sy` (see
-  `../repo/REPO.md`). What *is* deleted is the superseded package file, so a machine that has not
+  `docs/release.md`). What *is* deleted is the superseded package file, so a machine that has not
   synced yet lists a version whose download now 404s — `pacman -Syu`, and this app's Update press,
   sync first and are never affected.
 

@@ -2,7 +2,7 @@
 Type=Application
 # The unlocalized Name is the en-US string.
 Name=Packages
-# Name[] follows the video-player's rules: POSIX locale codes (GLib tries
+# Name[] follows the shared desktop rules: POSIX locale codes (GLib tries
 # LC_MESSAGES-shaped keys, never BCP-47), language-only where one form
 # serves the whole language, territory only for zh. Wording: the msgid
 # "Packages" as the system's own catalogs carry it (gnome-packagekit,
@@ -96,8 +96,8 @@ Comment[zh_CN]=安装和卸载软件
 Comment[zh_TW]=安裝與移除軟體
 # The app opens its Installed page with no arguments; %U is for the
 # file-open flow (the custom MIME type below).
-Exec=package-installer %U
-TryExec=package-installer
+Exec=aelum-package-installer %U
+TryExec=aelum-package-installer
 Icon=aelum.packageinstaller.Packages
 Terminal=false
 Categories=System;

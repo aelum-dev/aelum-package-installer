@@ -3,11 +3,21 @@ name = "package-installer"
 version = "0.8.1"
 edition = "2024"
 license = "GPL-3.0-only"
-repository = "https://github.com/aelum-dev/package-installer"
+repository = "https://github.com/aelum-dev/aelum-package-installer"
 description = "GTK4/libadwaita package manager for the Aelum desktop"
+autobins = false
+default-run = "aelum-package-installer"
 
-# The crate-version pins are the video-player's (same system libraries:
+# The crate-version pins are the desktop stack's (same system libraries:
 # gtk4 4.24 / libadwaita 1.10).
+
+[[bin]]
+name = "aelum-package-installer"
+path = "src/main.rs"
+
+[[bin]]
+name = "aelum-package-installer-helper"
+path = "src/bin/aelum-package-installer-helper.rs"
 
 [dependencies]
 gtk = { package = "gtk4", version = "0.11.5", features = ["gnome_50"] }

@@ -1,0 +1,102 @@
+# GitHub Actions CI for the package manager.
+#
+# The point of this workflow is the claim in README.md: the tree builds, lints
+# clean, its tests pass, and its package builds on a machine that has none of
+# the author's setup. So it runs on the same stack the Dockerfile uses — a
+# plain Arch container — rather than Ubuntu with hand-pinned library versions.
+#
+# There is no fmt gate on purpose: the tree is not rustfmt-clean, and
+# reformatting it would bury the comments that carry the reasons.
+#
+# Action versions are the current majors: the v4 generation still declares
+# Node 20, and every run then opens with a deprecation annotation.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # ── check: build, lint, tests ───────────────────────────────────────────────
+  check:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+    steps:
+      # archlinux:latest has no git, and actions/checkout needs it before any
+      # step of ours can run.
+      - name: Provide git for actions/checkout
+        run: pacman -Syu --noconfirm --needed git
+
+      - uses: actions/checkout@v7
+
+      - name: Install the stack (the packages from the Dockerfile)
+        run: pacman -Syu --noconfirm --needed rust pkgconf gtk4 libadwaita polkit curl xz gnupg zstd
+
+      - name: Cache crates.io downloads
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-cargo-
+
+      # --locked everywhere: Cargo.lock is what makes a run here mean the same
+      # thing as a run on someone else's machine.
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Clippy (the tree is kept at 0 warnings)
+        run: cargo clippy --all-targets -- -D warnings
+
+      # No root, display, installed package or network: the data layer and
+      # transaction invariants run on fixtures.
+      - name: Test
+        run: cargo test
+
+      # Offline fixture for the built-in pacman repository publisher: add,
+      # replace, refuse downgrade, multi-package merge and signatures.
+      - name: Test repository publisher
+        run: ./scripts/test-publish-repo.sh
+
+  # ── package: the Arch package build-pkg.sh produces ─────────────────────────
+  package:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+    steps:
+      - name: Provide git for actions/checkout
+        run: pacman -Syu --noconfirm --needed git
+
+      - uses: actions/checkout@v7
+
+      - name: Install makepkg and the build stack
+        run: pacman -Syu --noconfirm --needed base-devel rust pkgconf gtk4 libadwaita polkit curl xz gnupg zstd
+
+      # makepkg refuses to run as root, and a container job runs as root — the
+      # same resolution the other release builds use: a dedicated user that
+      # owns the tree. Unsigned here: the signing key is a local secret (see
+      # release.env.example), and CI only has to prove the build.
+      - name: Build the package
+        run: |
+          useradd -m builder
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+          runuser -u builder -- env HOME="$(getent passwd builder | cut -d: -f6)" ./scripts/build-pkg.sh --no-sign
+
+      - name: Upload the package
+        uses: actions/upload-artifact@v7
+        with:
+          name: arch-package
+          path: dist/
+          if-no-files-found: error

@@ -4,8 +4,7 @@
 //! Pure: no GTK, no process, no file reads — callers hand in the file
 //! contents, so every decision here is testable without an installed system.
 //!
-//! `COUNTRIES` is the installer's region table
-//! (`../installer/backend/shared/regions_table.go`) reduced to its two
+//! `COUNTRIES` is the installer's region table reduced to its two
 //! mirror-facing fields. The name is exactly as Arch's mirrorlist spells the
 //! country's section and the code is the ISO 3166-1 alpha-2 that section maps
 //! to — measured against reflector 2023 (the `[extra]` version), those are the
@@ -733,18 +732,18 @@ Server = https://mirror.example2.ua/archlinux/$repo/os/$arch
     }
 
     #[test]
-    #[ignore = "reads the installer repo; runs only when it sits beside this one"]
+    #[ignore = "reads the installer repo via AELUM_INSTALLER_DIR; runs only when set"]
     fn the_table_is_the_installers_region_table() {
         // The oracle for every (code, name) pair: the table that decides what
-        // a real install writes, next door in the distro workspace. A new
-        // mirror country appears here as a failing line, never as a silent
-        // absence.
-        let path = concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../installer/backend/shared/regions_table.go"
-        );
-        let Ok(source) = std::fs::read_to_string(path) else {
-            eprintln!("skipped: no installer tree at {path}");
+        // a real install writes. A new mirror country appears here as a
+        // failing line, never as a silent absence.
+        let Some(dir) = std::env::var_os("AELUM_INSTALLER_DIR") else {
+            eprintln!("skipped: set AELUM_INSTALLER_DIR to the aelum-installer checkout");
+            return;
+        };
+        let path = std::path::PathBuf::from(dir).join("backend/shared/regions_table.go");
+        let Ok(source) = std::fs::read_to_string(&path) else {
+            eprintln!("skipped: no installer tree at {}", path.display());
             return;
         };
         let pairs: Vec<(String, String)> = source

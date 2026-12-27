@@ -1,21 +1,25 @@
 #!/usr/bin/env bash
 #
 # build-pkg.sh — build + sign an Arch package (.pkg.tar.zst) of the package
-# manager. Same shape as video-player/scripts/build-pkg.sh:
+# manager.
 #
-#   1. Checks packaging/PKGBUILD's pkgver against Cargo.toml's [package]
-#      version (Cargo.toml is the source of truth; a drift fails fast).
+# It:
+#   1. Checks packaging/PKGBUILD's pkgver against the version in Cargo.toml
+#      (Cargo.toml is the source of truth; a drift fails fast).
 #   2. Tars the tracked tree (`git ls-files`) into packaging/ as the PKGBUILD's
 #      source — a clean checkout, no target/ and no untracked scratch files.
 #   3. Runs makepkg.
-#   4. Moves the package to dist/, writes a SHA-256 file, and produces a
-#      detached ASCII-armored GPG signature (AELUM_GPG_KEY; optional
-#      AELUM_GPG_PRIVATE_KEY_B64 + GPG_PASSPHRASE for headless signing).
-#      --no-sign skips signing for a quick install test.
-#   5. Verifies the checksum and signature before returning.
+#   4. Moves the package to dist/, writes a SHA-256 file, and produces
+#      detached ASCII-armored GPG signatures for both the package and its
+#      checksum — same env conventions as the distro's sign-iso.sh
+#      (AELUM_GPG_KEY; optional AELUM_GPG_PRIVATE_KEY_B64 + GPG_PASSPHRASE for
+#      headless signing). --no-sign skips signing for a quick install test.
+#   5. Verifies the checksum and both signatures before returning.
 #
-# Publish to the [aelum] repository with:
-#   ../repo/publish-repo.sh package-installer/dist/<the .pkg.tar.zst>
+# The package is published to the [aelum] pacman repository by
+# scripts/publish-repo.sh, which adds its own binary `.sig` for pacman's
+# SigLevel checks; the `.asc` here stays the human-verification convention,
+# matching the release assets.
 #
 # Usage:
 #   ./scripts/build-pkg.sh              # build + sign (needs AELUM_GPG_KEY)
@@ -29,7 +33,7 @@ PKG_DIR="$ROOT_DIR/packaging"
 DIST_DIR="$ROOT_DIR/dist"
 
 # Local secrets (gitignored) if present, so signing works without exporting
-# the vars by hand — same shape as the distro's release.env.
+# the vars by hand.
 if [ -f "$ROOT_DIR/release.env" ]; then
     set -a; . "$ROOT_DIR/release.env"; set +a
 fi
@@ -67,7 +71,15 @@ echo "==> Source tarball: $TARBALL"
 
 # ── makepkg ──────────────────────────────────────────────────────────────────
 echo "==> Building $PKG_NAME-$PKG_VER with makepkg..."
-(cd "$PKG_DIR" && makepkg -f)
+# rustup installs cargo/rustc outside pacman, so makepkg's dependency check
+# rejects a usable toolchain when the pacman `rust` package is absent; skip only
+# that check in that case (the compiler still has to be on PATH to build).
+MAKEPKG_ARGS=(-f)
+if command -v cargo >/dev/null 2>&1 && command -v rustc >/dev/null 2>&1 \
+    && ! pacman -Q rust >/dev/null 2>&1; then
+    MAKEPKG_ARGS+=(--nodeps)
+fi
+(cd "$PKG_DIR" && makepkg "${MAKEPKG_ARGS[@]}")
 
 # The main package: the name is followed by the version (a digit), which
 # keeps any stray subpackage out of the pick.
@@ -120,13 +132,17 @@ if ! $NO_SIGN; then
     if [[ -n "${GPG_PASSPHRASE:-}" ]]; then
         GPG_EXTRA=(--pinentry-mode loopback --passphrase "$GPG_PASSPHRASE")
     fi
+    sign_armored() {
+        gpg --batch --yes --local-user "$AELUM_GPG_KEY" \
+            --armor --detach-sign --digest-algo=SHA512 \
+            "${GPG_EXTRA[@]}" --output "$1.asc" "$1"
+    }
     SIG="$PKGFILE.asc"
     # --yes: the output is a generated artifact; overwrite any stale signature.
-    gpg --batch --yes --local-user "$AELUM_GPG_KEY" \
-        --armor --detach-sign --digest-algo=SHA512 \
-        "${GPG_EXTRA[@]}" \
-        --output "$SIG" "$PKGFILE"
+    sign_armored "$PKGFILE"
     echo "==> Signature: $SIG"
+    sign_armored "$DIST_DIR/$BASE.sha256"
+    echo "==> Checksum signature: $DIST_DIR/$BASE.sha256.asc"
 fi
 
 # ── Verify what we just produced ─────────────────────────────────────────────
@@ -134,15 +150,17 @@ echo "==> Verifying..."
 ( cd "$DIST_DIR" && sha256sum -c "$BASE.sha256" )
 if ! $NO_SIGN; then
     gpg --verify "$PKGFILE.asc" "$PKGFILE" && echo "==> GPG signature: OK"
+    gpg --verify "$DIST_DIR/$BASE.sha256.asc" "$DIST_DIR/$BASE.sha256" \
+        && echo "==> Checksum GPG signature: OK"
 fi
 
 cat <<EOF
 
-Publish to the [aelum] repository:
+Install (after scripts/publish-repo.sh, on any system with the [aelum] repo):
 
-    ../repo/publish-repo.sh $PKGFILE
+    sudo pacman -Sy && sudo pacman -S ${PKG_NAME}
 
-Or install directly from disk on a test host:
+Or directly from disk on a test host:
 
     sudo pacman -U $PKGFILE
 
