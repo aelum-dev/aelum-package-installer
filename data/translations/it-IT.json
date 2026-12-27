@@ -8,7 +8,7 @@
   "tabs.firmware": "Firmware",
   "tabs.updates": "Aggiornamenti",
   "header.refresh": "Controlla gli aggiornamenti (aggiorna i database dei pacchetti)",
-  "header.fresh": "Database aggiornati…\n{date}",
+  "updates.fresh": "Database aggiornati…\n{date}",
   "action.install": "Installa",
   "action.update": "Aggiorna",
   "action.updateAll": "Aggiorna tutti",

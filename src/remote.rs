@@ -5,7 +5,7 @@
 //! downloading the PKGBUILD the AUR advertises, and building it. Those are
 //! the only subprocesses in the program that are not root: an AUR package is
 //! built by the user who asked for it, in their own cache directory, and only
-//! the finished `.pkg.tar.zst` goes to the helper and `pacman -U`.
+//! the finished `.pkg.tar.zst` goes to the package service and `pacman -U`.
 //!
 //! curl rather than an HTTP client crate: `pacman` depends on curl (measured
 //! with `pacman -Qi pacman`: `Depends On: … curl …`), so it is present on
@@ -22,7 +22,7 @@ use crate::aur;
 use crate::db;
 use crate::fwupd;
 use crate::i18n;
-use crate::model::{self, Model};
+use crate::model::Model;
 use crate::txn::{self, Txn, TxnEvent};
 
 /// How many rounds of "what does that need?" one install may ask. A
@@ -79,7 +79,7 @@ pub fn aur_updates(names: &[String]) -> Result<Vec<aur::Hit>, String> {
 
 /// Ask fwupd what its answer is: take the update list, and ask whether a
 /// restart is owed. Both are ordinary D-Bus client calls — the root half is
-/// the daemon, so none of this needs the helper. With `refresh`, the list is
+/// the daemon, so none of this needs the package service. With `refresh`, the list is
 /// asked for only after the metadata has been refreshed: that is the press's
 /// question ("what is there *today*"). The re-read after a finished write
 /// skips it — the network answer was already paid for by the check that
@@ -213,7 +213,7 @@ pub fn unpack_snapshot(bytes: &[u8], dir: &Path) -> Result<(), String> {
 /// No `-s`: installing anything needs root, and the dependencies are brought
 /// through the one polkit action before this runs — a `makepkg -s` would ask
 /// sudo for a terminal this process does not have. No `-i` either: the
-/// finished files go to the helper with everything else from the same
+/// finished files go to the service with everything else from the same
 /// request, in one `pacman -U`.
 pub fn build(dir: &Path, tx: &UnboundedSender<TxnEvent>) -> Result<Vec<PathBuf>, String> {
     let code = stream(
@@ -365,6 +365,14 @@ pub fn aur_install(hit: &aur::Hit, tx: &UnboundedSender<TxnEvent>) {
     let _ = tx.unbounded_send(TxnEvent::Finished(aur_steps(hit, tx)));
 }
 
+/// The current model from the `aelum-packages` service: the AUR plan and its
+/// cleanup have to see the machine as it is at that moment, not the snapshot
+/// the UI showed when the search ran.
+fn load_model() -> Result<Model, String> {
+    let client = crate::client::PackagesClient::from_env()?;
+    client.package_snapshot().map(Model::from_snapshot)
+}
+
 /// The steps: plan, bring the repository half, build, install, and take back
 /// what only the build needed. A command's own output is already in the log
 /// by the time it fails, so a failure here adds a line only when the app is
@@ -378,9 +386,9 @@ fn aur_steps(hit: &aur::Hit, tx: &UnboundedSender<TxnEvent>) -> Result<(), i32> 
     }
     // The system as it is now, read here: the plan has to match the machine
     // the build runs on, not the one that was on screen when the search ran.
-    let model = match Model::load(Path::new(model::PACMAN_ROOT), Path::new(model::PACMAN_CONFIG)) {
+    let model = match load_model() {
         Ok(model) => model,
-        Err(e) => return fail(tx, &e.to_string()),
+        Err(e) => return fail(tx, &e),
     };
 
     // 1. What the AUR says this needs. A dependency's own dependencies are
@@ -534,10 +542,10 @@ fn aur_steps(hit: &aur::Hit, tx: &UnboundedSender<TxnEvent>) -> Result<(), i32> 
     //    alone. The system is read again here for the same reason it was
     //    read at the start: the answer has to be about the machine as it is
     //    now.
-    let after = match Model::load(Path::new(model::PACMAN_ROOT), Path::new(model::PACMAN_CONFIG)) {
+    let after = match load_model() {
         Ok(model) => model,
         Err(e) => {
-            let _ = tx.unbounded_send(TxnEvent::Line(e.to_string()));
+            let _ = tx.unbounded_send(TxnEvent::Line(e));
             let _ = tx.unbounded_send(TxnEvent::Line(i18n::t("aur.cleanupFailed")));
             return Ok(());
         }

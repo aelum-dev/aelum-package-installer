@@ -8,7 +8,7 @@
   "tabs.firmware": "Firmware",
   "tabs.updates": "Cập nhật",
   "header.refresh": "Kiểm tra cập nhật (làm mới cơ sở dữ liệu gói)",
-  "header.fresh": "Cơ sở dữ liệu đã làm mới…\n{date}",
+  "updates.fresh": "Cơ sở dữ liệu đã làm mới…\n{date}",
   "action.install": "Cài đặt",
   "action.update": "Cập nhật",
   "action.updateAll": "Cập nhật tất cả",

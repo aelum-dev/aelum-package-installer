@@ -8,7 +8,7 @@
   "tabs.firmware": "Firmware",
   "tabs.updates": "Pembaruan",
   "header.refresh": "Periksa pembaruan (segarkan basis data paket)",
-  "header.fresh": "Basis data disegarkan…\n{date}",
+  "updates.fresh": "Basis data disegarkan…\n{date}",
   "action.install": "Pasang",
   "action.update": "Perbarui",
   "action.updateAll": "Perbarui Semua",

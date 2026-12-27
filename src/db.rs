@@ -7,9 +7,13 @@
 //! `desc` files (with `%REASON%` and `%DEPENDS%`), and `.PKGINFO` is a
 //! `key = value` text file at the root of the package archive.
 
+#![allow(dead_code)]
+
 use std::fs;
 use std::io::{Cursor, Read};
 use std::path::Path;
+
+use serde::{Deserialize, Serialize};
 
 /// One `%KEY%` block of a desc file: the key and its value lines.
 pub type Sections = Vec<(String, Vec<String>)>;
@@ -52,7 +56,7 @@ fn field_u64(sections: &Sections, key: &str) -> u64 {
 }
 
 /// A package entry from a sync repository database.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct SyncPackage {
     pub name: String,
     /// The PKGBUILD's `pkgbase`, which every half of a split build shares:
@@ -222,7 +226,7 @@ fn collect_config_repos(
 }
 
 /// pacman's install reason — exactly the `-Qe` distinction.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Reason {
     /// Chosen by the user (`pacman -S`).
     Explicit,
@@ -245,7 +249,7 @@ pub fn parse_reason(value: Option<&str>) -> Reason {
 }
 
 /// A package installed on this system.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct LocalPackage {
     pub name: String,
     /// The same `%BASE%` section the sync databases carry — the local DB has
@@ -289,7 +293,7 @@ pub fn read_local_db(dir: &Path) -> std::io::Result<Vec<LocalPackage>> {
 }
 
 /// Metadata from the `.PKGINFO` of a local package file (the file-open flow).
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct PkgInfo {
     pub name: String,
     pub version: String,

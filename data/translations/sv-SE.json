@@ -8,7 +8,7 @@
   "tabs.firmware": "Firmware",
   "tabs.updates": "Uppdateringar",
   "header.refresh": "Sök efter uppdateringar (uppdatera paketdatabaserna)",
-  "header.fresh": "Databaser uppdaterade…\n{date}",
+  "updates.fresh": "Databaser uppdaterade…\n{date}",
   "action.install": "Installera",
   "action.update": "Uppdatera",
   "action.updateAll": "Uppdatera alla",

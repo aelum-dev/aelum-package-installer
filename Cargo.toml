@@ -15,11 +15,13 @@ default-run = "aelum-package-installer"
 name = "aelum-package-installer"
 path = "src/main.rs"
 
-[[bin]]
-name = "aelum-package-installer-helper"
-path = "src/bin/aelum-package-installer-helper.rs"
-
 [dependencies]
+# D-Bus client to the aelum-packages service: the service owns every
+# privileged operation and the pacman databases; this crate is the GTK
+# frontend over it.
+zbus = { version = "6", default-features = false, features = ["tokio", "proxy"] }
+tokio = { version = "1", features = ["rt"] }
+serde = { version = "1", features = ["derive"] }
 gtk = { package = "gtk4", version = "0.11.5", features = ["gnome_50"] }
 libadwaita = { version = "0.9.2", features = ["v1_10", "gtk_v4_24"] }
 tar = "0.4"
@@ -31,6 +33,3 @@ flate2 = "1.1.10"
 xz2 = "0.1"
 # i18n catalogs are flat JSON string maps — the player's pattern.
 serde_json = "1"
-# one kill(2) into a stuck refresh's process group; pure bindings, and
-# everything already links libc.
-libc = "0.2"

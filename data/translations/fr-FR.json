@@ -8,7 +8,7 @@
   "tabs.firmware": "Micrologiciel",
   "tabs.updates": "Mises à jour",
   "header.refresh": "Rechercher les mises à jour (actualiser les bases de données de paquets)",
-  "header.fresh": "Bases de données actualisées…\n{date}",
+  "updates.fresh": "Bases de données actualisées…\n{date}",
   "action.install": "Installer",
   "action.update": "Mettre à jour",
   "action.updateAll": "Tout mettre à jour",

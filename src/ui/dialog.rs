@@ -23,7 +23,7 @@ pub struct Actions<'a> {
 
 /// A modal confirm with an explanation, optional detail lines, and one
 /// action button. Every removal and every local-file install goes through
-/// here — the confirmation the helper runs `--noconfirm` on. Shown against
+/// here — the confirmation the service runs `--noconfirm` on. Shown against
 /// the manager window, or as a popup of its own in the file-open flow
 /// ([`Ui::present_dialog`]). The dialog is returned so the popup flow can
 /// wait for it to close; callers that do not care drop it.

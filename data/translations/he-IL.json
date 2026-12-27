@@ -8,7 +8,7 @@
   "tabs.firmware": "תוכנה קשיחה",
   "tabs.updates": "עדכונים",
   "header.refresh": "בדיקת עדכונים (רענון מאגרי החבילות)",
-  "header.fresh": "בסיסי הנתונים רועננו…\n{date}",
+  "updates.fresh": "בסיסי הנתונים רועננו…\n{date}",
   "action.install": "התקנה",
   "action.update": "עדכון",
   "action.updateAll": "עדכון הכול",

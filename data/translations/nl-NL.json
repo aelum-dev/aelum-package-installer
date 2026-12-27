@@ -8,7 +8,7 @@
   "tabs.firmware": "Firmware",
   "tabs.updates": "Updates",
   "header.refresh": "Controleren op updates (pakketdatabases verversen)",
-  "header.fresh": "Databases ververst…\n{date}",
+  "updates.fresh": "Databases ververst…\n{date}",
   "action.install": "Installeren",
   "action.update": "Bijwerken",
   "action.updateAll": "Alles bijwerken",

@@ -109,24 +109,6 @@ pub fn build(app: &adw::Application, ui: &Ui) {
     let switcher = adw::ViewSwitcher::new();
     switcher.set_stack(Some(&stack));
 
-    // The mirror date, left of the switcher: it is a fact about the
-    // databases every page reads, not about one page. Two centered lines,
-    // centered in the space between the window edge and the switcher —
-    // the CenterBox's start child gets exactly that space (hexpand +
-    // centered xalign), and its center child keeps the switcher
-    // window-centered. (A pack_start label can't do this: AdwHeaderBar
-    // pins its start box to the edge, halign START.) Hidden until a check
-    // or a database mtime proves one happened; Ui::refresh_pages fills it.
-    let fresh = gtk::Label::new(None);
-    fresh.add_css_class("dim-label");
-    fresh.add_css_class("caption");
-    fresh.set_justify(gtk::Justification::Center);
-    fresh.set_xalign(0.5);
-    fresh.set_hexpand(true);
-    fresh.set_valign(gtk::Align::Center);
-    fresh.set_visible(false);
-    *ui.fresh.borrow_mut() = Some(fresh.clone());
-
     let refresh = gtk::Button::from_icon_name("view-refresh-symbolic");
     refresh.add_css_class("flat");
     refresh.set_tooltip_text(Some(&i18n::t("header.refresh")));
@@ -183,7 +165,6 @@ pub fn build(app: &adw::Application, ui: &Ui) {
     *ui.refresh.borrow_mut() = Some(refresh);
 
     let title = gtk::CenterBox::new();
-    title.set_start_widget(Some(&fresh));
     title.set_center_widget(Some(&switcher));
     title.set_end_widget(Some(&end));
     title.set_hexpand(true);

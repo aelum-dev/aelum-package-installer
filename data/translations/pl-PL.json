@@ -8,7 +8,7 @@
   "tabs.firmware": "Mikroprogram",
   "tabs.updates": "Aktualizacje",
   "header.refresh": "Sprawdź aktualizacje (odśwież bazy pakietów)",
-  "header.fresh": "Bazy danych odświeżone…\n{date}",
+  "updates.fresh": "Bazy danych odświeżone…\n{date}",
   "action.install": "Zainstaluj",
   "action.update": "Aktualizuj",
   "action.updateAll": "Aktualizuj wszystko",

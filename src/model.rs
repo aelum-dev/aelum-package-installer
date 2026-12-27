@@ -2,18 +2,23 @@
 //! and search. Pure — built by loading, read by the UI, never mutates disk.
 
 use std::collections::{HashMap, HashSet, VecDeque};
+#[cfg(test)]
 use std::fs;
+#[cfg(test)]
 use std::path::Path;
 use std::time::SystemTime;
 
 use crate::aur;
 use crate::db::{self, LocalPackage, Reason, SyncPackage};
+use crate::protocol::PackageSnapshot;
 use crate::vercmp::vercmp;
 
 /// Where the model lives on every Aelum system.
+#[cfg(test)]
 pub const PACMAN_ROOT: &str = "/var/lib/pacman";
 /// The configuration that says which of its sync databases are repositories
 /// this system can install from (`Model::load`).
+#[cfg(test)]
 pub const PACMAN_CONFIG: &str = "/etc/pacman.conf";
 
 /// The mirror list the Update-mirrors flow rewrites — the file every sync
@@ -192,6 +197,7 @@ impl Model {
     /// Load from a pacman root (normally `/var/lib/pacman`) together with the
     /// pacman.conf that names the repositories it may use (normally
     /// `/etc/pacman.conf`).
+    #[cfg(test)]
     pub fn load(pacman_root: &Path, config: &Path) -> std::io::Result<Model> {
         let local = db::read_local_db(&pacman_root.join("local"))?;
         // The configuration decides which databases are channels at all; see
@@ -315,6 +321,60 @@ impl Model {
             db_fresh,
             db_errors,
         })
+    }
+
+    /// Build the UI model from the complete pacman snapshot served by the
+    /// `aelum-packages` service, without reading any database from disk.
+    pub fn from_snapshot(snapshot: PackageSnapshot) -> Model {
+        let db_fresh = snapshot.db_fresh();
+        let db_errors = snapshot.db_errors;
+        let mut index: HashMap<String, usize> = HashMap::new();
+        let mut entries: Vec<Entry> = Vec::new();
+        for package in snapshot.sync {
+            if index.contains_key(&package.name) {
+                continue;
+            }
+            index.insert(package.name.clone(), entries.len());
+            entries.push(Entry {
+                description: package.desc.clone(),
+                repository: Some(package.repository.clone()),
+                name: package.name.clone(),
+                installed: None,
+                sync: Some(package),
+            });
+        }
+        for package in snapshot.local {
+            match index.get(&package.name) {
+                Some(&i) => entries[i].installed = Some(package),
+                None => {
+                    index.insert(package.name.clone(), entries.len());
+                    let name = package.name.clone();
+                    let description = package.desc.clone();
+                    entries.push(Entry {
+                        name,
+                        description,
+                        repository: None,
+                        installed: Some(package),
+                        sync: None,
+                    });
+                }
+            }
+        }
+        let dependents = dependents_index(&entries);
+        let (provided_installed, provided_repo) = provides_index(&entries);
+        let installed_kernels = installed_kernel_names(&entries);
+        let installed_bases = installed_base_set(&entries);
+        Model {
+            entries,
+            index,
+            dependents,
+            provided_installed,
+            provided_repo,
+            installed_bases,
+            installed_kernels,
+            db_fresh,
+            db_errors,
+        }
     }
 
     pub fn get(&self, name: &str) -> Option<&Entry> {
@@ -796,6 +856,7 @@ fn installed_base_set(entries: &[Entry]) -> HashSet<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fs;
     use crate::db::SyncPackage;
 
     fn sync(name: &str, version: &str, desc: &str) -> SyncPackage {

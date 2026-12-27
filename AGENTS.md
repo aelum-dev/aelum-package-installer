@@ -2,8 +2,11 @@
 
 A package manager for the Aelum desktop: GTK4 + libadwaita, one Rust crate.
 Binary `aelum-package-installer`, app ID `aelum.packageinstaller.Packages`, Arch
-package `aelum-package-installer`. It reads pacman's on-disk state directly and
-shells out only for transactions.
+package `aelum-package-installer`. It is the GTK frontend for the
+`aelum-packages` session service (`dev.aelum.Packages` over D-Bus): package
+state arrives from the service's snapshot and every privileged transaction is
+sent to the service, which runs its own `--privileged` mode under pkexec and
+streams the output back.
 
 **Distribution channel: the `[aelum]` repository** — published with
 `scripts/publish-repo.sh`, installed on systems with `pacman -S`. The channel
@@ -20,7 +23,11 @@ installs ship it preinstalled. Updates still come from the repo.
 
 ## Layout, and the one hard rule
 
-- `src/db.rs` — the formats: sync DBs, the local DB, `.PKGINFO`. **No GTK.**
+- `src/db.rs` — package-file formats (`.PKGINFO`, extraction) and the
+  fixture parser the pure model tests share. **No GTK.**
+- `src/client.rs` — the synchronous D-Bus client for `dev.aelum.Packages`
+  (snapshot reads and streamed transaction jobs).
+- `src/protocol.rs` — the JSON wire shapes shared with the service.
 - `src/cache.rs` — the app's own cache directory (the AUR tree is its `aur`
   sibling), and when a database check is owed: the record of the last successful
   one, and the age past which it stops meaning anything (`MAX_AGE`, 10 min).
@@ -54,10 +61,8 @@ installs ship it preinstalled. Updates still come from the repo.
 - `src/vercmp.rs` — rpmvercmp + epoch, hand-written. **No GTK, no alpm.**
 - `src/progress.rs` — transaction progress: the phase bands per verb, and reading
   pacman's output into honest counts (`Track`). **No GTK.**
-- `src/txn.rs` — the only place root is asked for.
-- `src/bin/aelum-package-installer-helper.rs` — the packaged helper: the
-  crate's second binary, the only code that runs as root, and std-only.
-  Why it is compiled and not a script belongs to "The one polkit action".
+- `src/txn.rs` — maps the app's transaction types onto service requests and
+  streams the service's events back into the log dialog.
 - `src/ui/` — thin: `app.rs` is the shared state (`Ui`), the transaction gate
   and the AUR/firmware search-and-job entry points, `window.rs` the six-page
   `ViewStack`,
@@ -104,10 +109,11 @@ release you target before changing the code that encodes them.
 - **`pacman -Sy` sends a conditional request**: when the mirror answers
   *not-modified* the `.db` files are not rewritten, so their mtimes cannot prove
   when a check last ran. The app records successful check times itself
-  (`Ui::last_check`) and the header's database-date label (`header.fresh`,
-  worded about *databases* — a mirror is where the files came from, a database
-  is the thing that was refreshed) shows the newer of that and the mtimes (two
-  centered lines — words, then date and time; hidden while no databases exist).
+  (`Ui::last_check`) and the Updates page's up-to-date description
+  (`updates.fresh`, worded about *databases* — a mirror is where the files came
+  from, a database is the thing that was refreshed) shows the newer of that and
+  the mtimes when every package is up to date (two lines — words, then date and
+  time; hidden while updates are listed or databases are unreadable).
   That record is kept in the app's own cache directory (`cache::stamp_path`: one
   number, seconds since the epoch), so it survives the run that wrote it — which
   is what lets a launch skip the check. The two pieces of evidence are read
@@ -356,83 +362,26 @@ run (`cargo test -- --ignored`). Re-verify when that release moves.
   the daemon starts on its bus name — on the first client — and shipping the
   package wakes no hardware and asks no server.
 
-## The one polkit action
+## Package service boundary
 
-`dev.aelum.package.manage` + `/usr/bin/aelum-package-installer-helper`
-(`{refresh|install|install-asdeps|remove|upgrade|file|file-asdeps}` →
-`stdbuf -oL pacman -Sy|-S|-S --asdeps|-Rns|-Syu|-U|-U --asdeps`, all `--noconfirm` —
-the stdbuf is what makes the output arrive during the download, not after it —
-plus the three verbs that run no pacman, `update-mirrors` (reflector),
-`firmware-update` (fwupdmgr) and `fix-keyring` (pacman-key), described
-below), the `aelum-snapshot-restore`
-shape. The helper is the crate's second binary
-(`src/bin/`), not a script, and that is load-bearing: pkexec hands the
-program it runs as root the **caller's** environment, and a shell script
-inside that environment obeys `BASH_ENV` and imported shell functions,
-resolves every command — its own shebang first of all — through the
-caller's `PATH`, and passes `LD_*` to what it execs: one attacker-chosen
-variable would be root code behind a legitimately authorized action. The
-binary execve's `/usr/bin/stdbuf` and `/usr/bin/pacman` by absolute path
-with an environment that is empty apart from a fixed `PATH` and the five
-locale variables — which also keeps a hostile `TMPDIR` away from every
-package's scriptlets. Every verb first drops a leftover
-`db.lck` when no pacman is running (see the measured fact above): one left by
-a killed transaction — closing the app mid-sync does exactly that — would
-otherwise leave every later transaction failing with "unable to lock
-database", and the log says which of the two happened.
-`update-mirrors` is the first verb dispatched before that lock work: reflector
-fetches the mirror-status JSON and writes
-the mirror list, it never opens a database, so it neither takes `db.lck` nor
-needs a leftover cleared. It runs `/usr/bin/reflector --latest 20 --protocol
-https [--country xx] --sort rate --save <mirrorlist>.aelum-tmp` in the same
-env-cleared environment, and only after reflector exits 0 moves that file
-onto `/etc/pacman.d/mirrorlist` with `rename(2)` — reflector opens `--save`
-truncating, so the rename is what keeps a kill mid-write from leaving the
-system with a mirror list it cannot sync through. (Measured against
-reflector 2023, the `[extra]` version: `--country` matches the live status
-DB by name or ISO code, case-insensitively — the app sends the code; and an
-empty selection exits `error: no mirrors found` *before* it ever opens the
-save file, so a country with no mirrors can never blank the list through
-this.) The country arrives only as a bare 2-letter code — anything else is
-refused like an unknown verb, because it would read as a reflector option.
-reflector is not part of an Aelum install, so the dialog's Update press puts
-`install reflector` through this same action first, and says so above the
-buttons before the press, never after.
-`firmware-update` is another verb dispatched before the lock work: it execs
-`/usr/bin/stdbuf -oL /usr/bin/fwupdmgr update --assume-yes` in the same
-env-cleared environment and takes no argument (see the fwupd facts — the daemon
-answers for which devices take an update, and an id on argv could only mean a
-write the confirmation never named). It is the one action still standing between
-a person and the policy because the fwupd daemon treats uid 0 as always trusted:
-run as the user, the update would wait on fwupd's own polkit agent — a desktop
-service this app must not assume — and root needs none.
-`fix-keyring` is the third verb dispatched before the lock work, and the second
-that cannot exec: it runs `/usr/bin/stdbuf -oL /usr/bin/pacman-key --init`,
-waits, and only then execs the same program under `--populate`. It takes no
-argument either — pacman-key's stages are the helper's to name, and one on argv
-could only mean a keyring operation the confirmation never named. The order is
-not free: `--populate` refuses to run on a keyring that holds no secret key, and
-`--init` is what creates one (see the pacman-key facts). The menu's answer to an
-unknown signing key or an unreadable `/etc/pacman.d/gnupg`, it opens no pacman
-database, so it neither takes `db.lck` nor needs a leftover cleared.
-An AUR install is one request of several
-steps — `install-asdeps` (repository dependencies, makepkg's marking), the
-build as the user, `file-asdeps` (the built dependencies' archives), `file`
-(the requested package, Explicit), `remove` (the build-only dependencies the
-finished system does not need) — and `txn::run_wait` runs
-the root steps inside the worker so all of it streams into the one log
-dialog the request opened. A failed cleanup is a line in the log, not a
-failed install: the package is on the system by then. The AUR adds verbs but
-no action: the policy's `exec.path`
-annotation authenticates the *program*, and `data/polkit/aelum-package-manage.rules`
-grants it to a local, active, `wheel` session. There is **no raw-pacman
-fallback**: every privileged operation resolves to that one action, and a host
-without the helper is told so instead of getting a pkexec error in a dialog.
-`txn.rs::the_helper_is_annotated_by_the_policy` reads the policy file and pins
-the annotation plus the helper's shape — absolute paths, `env_clear`, every
-verb, and the mirror verb's dispatch before the lock work plus its atomic
-rename — and the helper file's own tests pin the verb-by-verb argv and the
-environment allowlist: invariants, not unit tests of a string.
+`aelum-packages` (in the `aelum-desktop` repository) owns every package
+operation and the polkit action. Its privileged mode is
+`/usr/bin/aelum-packages --privileged <verb> ...` under
+`dev.aelum.packages.manage`, covering the pacman verbs (`refresh`,
+`install`, `install-asdeps`, `remove`, `upgrade`, `file`, `file-asdeps`) and
+the three non-pacman verbs (`update-mirrors`, `firmware-update`,
+`fix-keyring`). The service also serves the complete pacman snapshot
+(`GetPackageSnapshot`) and runs transaction jobs whose output is read event
+by event (`StartTransaction` / `NextTransactionEvent`).
+
+This frontend ships only `aelum-package-installer`: no helper binary, no
+polkit policy and no rules file. It talks to the session service through
+`src/client.rs`; a missing service is reported as an error from the D-Bus
+call, never a local pkexec fallback. An AUR install is one request of several
+steps — `install-asdeps` (repository dependencies), the build as the user,
+`file-asdeps` (built dependencies' archives), `file` (the requested package,
+Explicit), `remove` (build-only dependencies no longer needed) — all through
+the same service transaction path, so the build streams into one log dialog.
 
 ## UI rules the app holds to
 

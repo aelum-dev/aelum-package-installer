@@ -8,7 +8,7 @@
   "tabs.firmware": "ファームウェア",
   "tabs.updates": "更新",
   "header.refresh": "更新を確認（パッケージデータベースを更新）",
-  "header.fresh": "データベースを更新しました…\n{date}",
+  "updates.fresh": "データベースを更新しました…\n{date}",
   "action.install": "インストール",
   "action.update": "更新",
   "action.updateAll": "すべて更新",

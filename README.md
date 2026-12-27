@@ -27,19 +27,19 @@ Six pages over one in-memory model of pacman's on-disk state:
 
 Opening a `.pkg.tar.zst` shows what it is and offers Install or Extract through
 the same flow — the Extract lands the contents in a folder named after the
-package, beside the file. Every package
-transaction runs as root through `aelum-package-installer-helper` under one
-polkit action (`dev.aelum.package.manage`, granted to the local active wheel
-session — the `aelum-snapshot-restore` pattern), and its output is always
-shown: a failed operation never goes silent. An AUR build is the one part
-that runs as you, in `~/.cache/aelum/package-installer/aur`, because
+package, beside the file. This crate is the GTK frontend only: the package
+state comes from the `aelum-packages` session service (`dev.aelum.Packages`
+over D-Bus), and every privileged operation — install, remove, refresh,
+upgrade, local files, mirror rewrite, firmware write, keyring repair — runs
+inside that service's own `--privileged` mode under its
+`dev.aelum.packages.manage` polkit action. Its output is streamed back and
+always shown: a failed operation never goes silent. An AUR build is the one
+part that runs as you, in `~/.cache/aelum/package-installer/aur`, because
 `makepkg` refuses to run as root.
 
-The model is read directly from `/var/lib/pacman` (sync DBs + local DB are
-alpm's documented formats); the AUR is read over its RPC with `curl`, and
-`%PROVIDES%` is read from both databases so a dependency answered under
-another name is not asked for again. Version comparison is a tested
-rpmvercmp in `src/vercmp.rs`.
+The AUR is read over its RPC with `curl`, and `%PROVIDES%` is matched in the
+service's snapshot so a dependency answered under another name is not asked
+for again. Version comparison is a tested rpmvercmp in `src/vercmp.rs`.
 
 ## Distribution
 
@@ -61,7 +61,7 @@ cargo test                                # db parsing, vercmp, model, txn argv,
 cargo test -- --ignored                   # real host + real AUR: pacman -Qqe/-Qu, the
                                           # base-devel metapackage, the live RPC format
 cargo clippy --all-targets                # must stay at 0 warnings
-cargo run                                 # GUI (reads the host's /var/lib/pacman)
+cargo run                                 # GUI (talks to dev.aelum.Packages)
 ./scripts/build-pkg.sh [--no-sign]        # Arch package + sha256 + GPG .asc → dist/
 ./scripts/publish-repo.sh dist/<pkg>      # publish to [aelum]
 ./scripts/test-publish-repo.sh            # offline repo-publisher fixture

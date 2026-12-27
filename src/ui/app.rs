@@ -2,7 +2,6 @@
 //! every page reaches for (confirm, run, toast, reload).
 
 use std::cell::{Cell, RefCell};
-use std::path::Path;
 use std::rc::Rc;
 
 use futures::StreamExt;
@@ -17,7 +16,7 @@ use crate::cache;
 use crate::db;
 use crate::fwupd;
 use crate::i18n;
-use crate::model::{Model, PACMAN_CONFIG, PACMAN_ROOT};
+use crate::model::Model;
 use crate::progress;
 use crate::remote;
 use crate::txn::{self, Txn, TxnEvent};
@@ -84,9 +83,6 @@ pub struct Ui {
     /// The header's Refresh button; it doubles as the update-check
     /// indicator (a spinner while any refresh runs).
     pub refresh: Rc<RefCell<Option<gtk::Button>>>,
-    /// The header's mirror-date label (left side, filled by
-    /// [`Ui::refresh_pages`], hidden while no databases exist).
-    pub fresh: Rc<RefCell<Option<gtk::Label>>>,
     /// The page area (the ViewStack, and the "refresh in progress" page
     /// that covers it while a refresh runs — see [`Ui::set_refresh_running`]).
     pub content: Rc<RefCell<Option<gtk::Stack>>>,
@@ -137,7 +133,6 @@ impl Ui {
             fw_seq: Rc::new(Cell::new(0)),
             fw_needs_recheck: Rc::new(Cell::new(false)),
             refresh: Rc::new(RefCell::new(None)),
-            fresh: Rc::new(RefCell::new(None)),
             content: Rc::new(RefCell::new(None)),
             refreshing: Rc::new(Cell::new(false)),
             load_seq: Rc::new(Cell::new(0)),
@@ -219,7 +214,6 @@ impl Ui {
         *self.updates_tab.borrow_mut() = None;
         *self.aelum_tab.borrow_mut() = None;
         *self.refresh.borrow_mut() = None;
-        *self.fresh.borrow_mut() = None;
         *self.content.borrow_mut() = None;
         self.on_updates_page.set(false);
         self.on_aelum_page.set(false);
@@ -234,10 +228,10 @@ impl Ui {
         self.load_seq.set(seq);
         let (tx, mut rx) = futures::channel::mpsc::unbounded();
         std::thread::spawn(move || {
-            let _ = tx.unbounded_send((
-                seq,
-                Model::load(Path::new(PACMAN_ROOT), Path::new(PACMAN_CONFIG)),
-            ));
+            let result = crate::client::PackagesClient::from_env()
+                .and_then(|client| client.package_snapshot())
+                .map(Model::from_snapshot);
+            let _ = tx.unbounded_send((seq, result));
         });
         let ui = self.clone();
         glib::MainContext::default().spawn_local(async move {
@@ -305,27 +299,6 @@ impl Ui {
         if let Some(page) = self.aur_page.borrow().as_ref() {
             page.refresh(self);
         }
-        // The header's database-refresh date: the fresher of the last
-        // successful check (this run's, or the record an earlier one left) and
-        // the DB files' mtimes. A successful -Sy can leave the files untouched
-        // (the mirror answers "not modified"), so the mtime alone goes stale
-        // even though the check just ran.
-        // No date means no databases: the label hides rather than claims
-        // "never", and a record from an earlier run cannot date a window with
-        // nothing readable in it.
-        let fresh = model
-            .db_fresh
-            .map(|db| db.max((*self.last_check.borrow()).unwrap_or(db)));
-        if let Some(label) = self.fresh.borrow().clone() {
-            match fresh {
-                Some(t) => {
-                    label.set_text(&i18n::t_fmt("header.fresh", &[("date", &format_time(t))]));
-                    label.set_visible(true);
-                }
-                None => label.set_visible(false),
-            }
-        }
-
         // Two dots, one rule — and one precondition: they claim something
         // about the mirrors, so they only speak while the databases still
         // speak for them. `cache::dots_may_claim` weighs the same evidence
@@ -374,15 +347,15 @@ impl Ui {
         }
     }
 
-    /// Run a transaction through the polkit-gated helper, streaming its
-    /// output into a log dialog. One at a time: pacman's DB lock makes a
+    /// Run a transaction through the `aelum-packages` service, streaming
+    /// its output into a log dialog. One at a time: pacman's DB lock makes a
     /// second concurrent run a guaranteed failure, and a gate is kinder
     /// than a lock error.
     pub fn start_txn(&self, txn: Txn) {
         // A virtual with several providers is the one place a request
         // hides a decision: pacman would silently take candidate #1. Ask
         // once, up front, and put the concrete names in the transaction —
-        // the same request never asks twice, and the helper's --noconfirm
+        // the same request never asks twice, and the service's --noconfirm
         // is never the one answering.
         if let Txn::Install(names) = &txn {
             let questions = self
@@ -469,11 +442,6 @@ impl Ui {
     /// answers — see [`Ui::maybe_auto_check`] — because that read is the only
     /// thing that can say how old the databases are.
     pub fn auto_check(&self) {
-        // A host without the packaged helper can run no check at all, so there
-        // is nothing to arm.
-        if !std::path::Path::new(txn::HELPER).exists() {
-            return;
-        }
         self.startup_check.set(true);
     }
 
@@ -493,8 +461,8 @@ impl Ui {
         if !self.startup_check.take() {
             return;
         }
-        // The record also carries the header's database date across launches, so
-        // a window that opens without checking still says how old its rows are.
+        // The record also carries the database date across launches, so the
+        // Updates page's up-to-date state still says how old its rows are.
         let recorded = cache::read_stamp();
         if let Some(then) = recorded {
             let known = *self.last_check.borrow();
@@ -519,20 +487,10 @@ impl Ui {
             }
             return;
         }
-        // Every privileged operation runs through the packaged helper —
-        // the single polkit action, the aelum-snapshot-restore pattern.
-        // Without it there is nothing to authorize, and saying so beats
-        // a pkexec error in a log dialog.
-        if !std::path::Path::new(txn::HELPER).exists() {
-            if !quiet {
-                self.say(&i18n::t_fmt("toast.noHelper", &[("helper", txn::HELPER)]));
-            }
-            return;
-        }
         self.running.set(true);
         // A popup-flow transaction has no window behind it to hold the
         // process: this one, dropped with the streaming task, is what
-        // keeps the app alive until the helper's answer arrives — closing
+        // keeps the app alive until the service's answer arrives — closing
         // the log dialog mid-run closes a dialog, it never quits an app
         // with a transaction still running. The windowed flow is held by
         // its window already.
@@ -976,10 +934,6 @@ impl Ui {
             self.toast(&i18n::t("toast.busy"));
             return;
         }
-        if !Path::new(txn::HELPER).exists() {
-            self.toast(&i18n::t_fmt("toast.noHelper", &[("helper", txn::HELPER)]));
-            return;
-        }
         // makepkg needs base-devel, which `base` does not include.
         // Refusing before anything runs is what the AUR helpers do, and it is
         // a sentence the user can act on rather than a makepkg error two
@@ -1083,20 +1037,4 @@ pub struct AurResults {
     /// How many names an update check asked about (`Some` for a check only).
     /// "Nothing newer" is only an honest claim with that number next to it.
     pub checked: Option<usize>,
-}
-
-/// A database time as date and clock time: the header's second line is
-/// the moment the mirrors last answered (the catalog puts it on its own
-/// line under the words).
-fn format_time(t: std::time::SystemTime) -> String {
-    let Ok(secs) = t.duration_since(std::time::UNIX_EPOCH) else {
-        return "unknown".into();
-    };
-    match glib::DateTime::from_unix_local(secs.as_secs() as i64) {
-        Ok(dt) => dt
-            .format("%Y-%m-%d %H:%M")
-            .map(|s| s.to_string())
-            .unwrap_or_else(|_| "unknown".into()),
-        Err(_) => "unknown".into(),
-    }
 }

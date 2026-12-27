@@ -8,7 +8,7 @@
   "tabs.firmware": "Aygıt yazılımı",
   "tabs.updates": "Güncellemeler",
   "header.refresh": "Güncellemeleri denetle (paket veritabanlarını yenile)",
-  "header.fresh": "Veritabanları yenilendi…\n{date}",
+  "updates.fresh": "Veritabanları yenilendi…\n{date}",
   "action.install": "Yükle",
   "action.update": "Güncelle",
   "action.updateAll": "Tümünü Güncelle",

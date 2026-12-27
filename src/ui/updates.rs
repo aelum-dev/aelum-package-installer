@@ -94,6 +94,9 @@ pub fn build(ui: &Ui) -> (Page, gtk::Box) {
 impl Page {
     pub fn refresh(&self, ui: &Ui, model: &Model) {
         let hits = model.updatable();
+        let fresh = model
+            .db_fresh
+            .map(|db| db.max((*ui.last_check.borrow()).unwrap_or(db)));
 
         while let Some(child) = self.list.last_child() {
             self.list.remove(&child);
@@ -123,7 +126,9 @@ impl Page {
                 // readable; an unreadable one would otherwise hide behind it.
                 if model.db_errors.is_empty() {
                     page.set_title(&i18n::t("updates.empty"));
-                    page.set_description(None::<&str>);
+                    let description =
+                        fresh.map(|t| i18n::t_fmt("updates.fresh", &[("date", &format_time(t))]));
+                    page.set_description(description.as_deref());
                 } else {
                     page.set_title(&i18n::t("updates.dbError"));
                     page.set_description(Some(&model.db_errors.join("; ")));
@@ -141,6 +146,21 @@ impl Page {
             self.header.set_visible(true);
             self.stack.set_visible_child_name("list");
         }
+    }
+}
+
+/// A database time as date and clock time: the second line of the
+/// up-to-date description is when the databases last refreshed.
+fn format_time(t: std::time::SystemTime) -> String {
+    let Ok(secs) = t.duration_since(std::time::UNIX_EPOCH) else {
+        return "unknown".into();
+    };
+    match gtk::glib::DateTime::from_unix_local(secs.as_secs() as i64) {
+        Ok(dt) => dt
+            .format("%Y-%m-%d %H:%M")
+            .map(|s| s.to_string())
+            .unwrap_or_else(|_| "unknown".into()),
+        Err(_) => "unknown".into(),
     }
 }
 

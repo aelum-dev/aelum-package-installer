@@ -11,22 +11,25 @@
 //! success, a log dialog on failure. A `.pkg.tar.zst` double-clicked in a
 //! file manager arrives as the install confirmation popup alone, no manager;
 //! dropped on the manager's window it lands over it — both end in the same
-//! transaction flow. Privileged operations run through the package's own
-//! helper under pkexec — see [`txn`].
+//! transaction flow. This is the GTK frontend only: the package state comes
+//! from the `aelum-packages` session service over D-Bus ([`client`]), and
+//! every privileged operation streams through that service ([`txn`]).
 //!
-//! The model is read from pacman's on-disk state on a worker thread
-//! ([`db`], [`model`]). The only subprocesses are the transactions, which
-//! need root ([`txn`]), and the AUR's half of an install — the RPC, the
-//! PKGBUILD download, and makepkg — which do not ([`remote`], [`aur`]).
+//! The model is loaded from the service's package snapshot on a worker
+//! thread ([`model`]). The only subprocesses left in this process are the
+//! AUR's half of an install — the RPC, the PKGBUILD download, and makepkg —
+//! which run as the user ([`remote`], [`aur`]).
 
 mod aur;
 mod cache;
+mod client;
 mod countries;
 mod db;
 mod fwupd;
 mod i18n;
 mod model;
 mod progress;
+mod protocol;
 mod remote;
 mod txn;
 mod ui;

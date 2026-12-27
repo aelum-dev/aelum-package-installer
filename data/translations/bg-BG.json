@@ -8,7 +8,7 @@
   "tabs.firmware": "Фърмуер",
   "tabs.updates": "Актуализации",
   "header.refresh": "Проверка за актуализации (опресняване на базите от данни на пакетите)",
-  "header.fresh": "Базите от данни са опреснени…\n{date}",
+  "updates.fresh": "Базите от данни са опреснени…\n{date}",
   "action.install": "Инсталирай",
   "action.update": "Актуализирай",
   "action.updateAll": "Актуализирай всички",

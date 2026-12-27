@@ -8,7 +8,7 @@
   "tabs.firmware": "Υλικολογισμικό",
   "tabs.updates": "Ενημερώσεις",
   "header.refresh": "Έλεγχος για ενημερώσεις (ανανέωση βάσεων δεδομένων πακέτων)",
-  "header.fresh": "Βάσεις δεδομένων ενημερώθηκαν…\n{date}",
+  "updates.fresh": "Βάσεις δεδομένων ενημερώθηκαν…\n{date}",
   "action.install": "Εγκατάσταση",
   "action.update": "Ενημέρωση",
   "action.updateAll": "Ενημέρωση όλων",

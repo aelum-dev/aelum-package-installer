@@ -8,7 +8,7 @@
   "tabs.firmware": "Fastvare",
   "tabs.updates": "Oppdateringer",
   "header.refresh": "Se etter oppdateringer (oppdater pakkedatabasene)",
-  "header.fresh": "Databaser oppdatert…\n{date}",
+  "updates.fresh": "Databaser oppdatert…\n{date}",
   "action.install": "Installer",
   "action.update": "Oppdater",
   "action.updateAll": "Oppdater alle",

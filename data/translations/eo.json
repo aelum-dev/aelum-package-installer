@@ -8,7 +8,7 @@
   "tabs.firmware": "Firmvaro",
   "tabs.updates": "Ĝisdatigoj",
   "header.refresh": "Kontroli ĝisdatigojn (refreŝigi la pakaĵajn datumbazojn)",
-  "header.fresh": "Datumbazoj refreŝigitaj…\n{date}",
+  "updates.fresh": "Datumbazoj refreŝigitaj…\n{date}",
   "action.install": "Instali",
   "action.update": "Ĝisdatigi",
   "action.updateAll": "Ĝisdatigi ĉiujn",

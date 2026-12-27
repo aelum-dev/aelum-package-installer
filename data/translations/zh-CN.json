@@ -8,7 +8,7 @@
   "tabs.firmware": "固件",
   "tabs.updates": "更新",
   "header.refresh": "检查更新（刷新软件包数据库）",
-  "header.fresh": "数据库已刷新…\n{date}",
+  "updates.fresh": "数据库已刷新…\n{date}",
   "action.install": "安装",
   "action.update": "更新",
   "action.updateAll": "全部更新",

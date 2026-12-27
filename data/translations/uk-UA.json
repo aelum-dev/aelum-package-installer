@@ -8,7 +8,7 @@
   "tabs.firmware": "Мікропрограма",
   "tabs.updates": "Оновлення",
   "header.refresh": "Перевірити оновлення (освіжити бази даних пакетів)",
-  "header.fresh": "Бази даних оновлено…\n{date}",
+  "updates.fresh": "Бази даних оновлено…\n{date}",
   "action.install": "Встановити",
   "action.update": "Оновити",
   "action.updateAll": "Оновити все",

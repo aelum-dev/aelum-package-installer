@@ -8,7 +8,7 @@
   "tabs.firmware": "میکرو‌نرم‌افزار",
   "tabs.updates": "به‌روزرسانی‌ها",
   "header.refresh": "بررسی به‌روزرسانی‌ها (نوسازی پایگاه‌های داده بسته‌ها)",
-  "header.fresh": "پایگاه‌های داده نوسازی شدند…\n{date}",
+  "updates.fresh": "پایگاه‌های داده نوسازی شدند…\n{date}",
   "action.install": "نصب",
   "action.update": "به‌روزرسانی",
   "action.updateAll": "به‌روزرسانی همه",

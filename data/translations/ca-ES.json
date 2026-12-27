@@ -8,7 +8,7 @@
   "tabs.firmware": "Microprogramari",
   "tabs.updates": "Actualitzacions",
   "header.refresh": "Comprova si hi ha actualitzacions (actualitza les bases de dades de paquets)",
-  "header.fresh": "Bases de dades actualitzades…\n{date}",
+  "updates.fresh": "Bases de dades actualitzades…\n{date}",
   "action.install": "Instal·la",
   "action.update": "Actualitza",
   "action.updateAll": "Actualitza-ho tot",

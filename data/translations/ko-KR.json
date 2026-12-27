@@ -8,7 +8,7 @@
   "tabs.firmware": "펌웨어",
   "tabs.updates": "업데이트",
   "header.refresh": "업데이트 확인(패키지 데이터베이스 갱신)",
-  "header.fresh": "데이터베이스 갱신…\n{date}",
+  "updates.fresh": "데이터베이스 갱신…\n{date}",
   "action.install": "설치",
   "action.update": "업데이트",
   "action.updateAll": "모두 업데이트",

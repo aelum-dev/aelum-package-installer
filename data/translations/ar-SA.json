@@ -8,7 +8,7 @@
   "tabs.firmware": "البرنامج الثابت",
   "tabs.updates": "التحديثات",
   "header.refresh": "التحقق من التحديثات (تحديث قواعد بيانات الحزم)",
-  "header.fresh": "تم تحديث قواعد البيانات…\n{date}",
+  "updates.fresh": "تم تحديث قواعد البيانات…\n{date}",
   "action.install": "تثبيت",
   "action.update": "تحديث",
   "action.updateAll": "تحديث الكل",

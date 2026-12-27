@@ -348,7 +348,7 @@ mod tests {
             "tabs.aur",
             "tabs.updates",
             "header.refresh",
-            "header.fresh",
+            "updates.fresh",
             "about.label",
             "action.install",
             "action.update",

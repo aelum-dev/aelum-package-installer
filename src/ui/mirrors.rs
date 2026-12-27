@@ -4,9 +4,9 @@
 //! mirror countries (the `countries` table, fuzzy-filtered by a search entry),
 //! preselected to the country the system's own files point at. Pressing
 //! Update switches the dialog to its spinner and runs the job through the
-//! one polkit action: install reflector first when the host has none (it is
+//! package service: install reflector first when the host has none (it is
 //! not part of an Aelum install — the dialog says so above the buttons before
-//! the press, never after), then the helper's `update-mirrors` verb. Lines
+//! the press, never after), then the service's `update-mirrors` request. Lines
 //! stream into a buffer, not a txn log: a mirror rewrite has no pacman phases
 //! to paint, and the spinner is the progress the request asked for. Only a
 //! failure reopens the form — with reflector's own words, so nothing here
@@ -29,7 +29,7 @@ use crate::model::MIRRORLIST;
 use crate::txn::{self, Txn, TxnEvent};
 
 /// Where reflector lives; when it is absent, Update puts it there first —
-/// through the same one polkit action every other install goes through.
+/// through the same service every other install goes through.
 const REFLECTOR: &str = "/usr/bin/reflector";
 
 /// The system locale — the installer's own record, and the country default's
@@ -50,11 +50,6 @@ pub fn show(ui: &Ui) {
         ui.toast(&i18n::t("toast.busy"));
         return;
     }
-    if !Path::new(txn::HELPER).exists() {
-        ui.toast(&i18n::t_fmt("toast.noHelper", &[("helper", txn::HELPER)]));
-        return;
-    }
-
     // The country this system's own files point at. Two small reads, and
     // only because someone opened the dialog.
     let selected = countries::default_index(

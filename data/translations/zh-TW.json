@@ -8,7 +8,7 @@
   "tabs.firmware": "韌體",
   "tabs.updates": "更新",
   "header.refresh": "檢查更新（重新整理軟體包資料庫）",
-  "header.fresh": "資料庫已重新整理…\n{date}",
+  "updates.fresh": "資料庫已重新整理…\n{date}",
   "action.install": "安裝",
   "action.update": "更新",
   "action.updateAll": "全部更新",

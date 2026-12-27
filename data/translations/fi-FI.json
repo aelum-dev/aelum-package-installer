@@ -8,7 +8,7 @@
   "tabs.firmware": "Laiteohjelmisto",
   "tabs.updates": "Päivitykset",
   "header.refresh": "Tarkista päivitykset (päivitä pakettitietokannat)",
-  "header.fresh": "Tietokannat päivitetty…\n{date}",
+  "updates.fresh": "Tietokannat päivitetty…\n{date}",
   "action.install": "Asenna",
   "action.update": "Päivitä",
   "action.updateAll": "Päivitä kaikki",

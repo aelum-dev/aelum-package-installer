@@ -8,7 +8,7 @@
   "tabs.firmware": "Firmware",
   "tabs.updates": "Frissítések",
   "header.refresh": "Frissítések keresése (csomag-adatbázisok frissítése)",
-  "header.fresh": "Adatbázisok frissítve…\n{date}",
+  "updates.fresh": "Adatbázisok frissítve…\n{date}",
   "action.install": "Telepítés",
   "action.update": "Frissítés",
   "action.updateAll": "Mind frissítése",

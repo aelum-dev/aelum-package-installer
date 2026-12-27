@@ -8,7 +8,7 @@
   "tabs.firmware": "Firmware",
   "tabs.updates": "Updates",
   "header.refresh": "Check for updates (refresh package databases)",
-  "header.fresh": "Databases refreshed…\n{date}",
+  "updates.fresh": "Databases refreshed…\n{date}",
   "action.install": "Install",
   "action.update": "Update",
   "action.updateAll": "Update All",
