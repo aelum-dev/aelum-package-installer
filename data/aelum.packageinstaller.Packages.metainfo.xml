@@ -33,6 +33,14 @@
     <binary>aelum-package-installer</binary>
   </provides>
   <releases>
+    <release version="0.9.0" date="2026-12-27">
+      <description>
+        <ul>
+          <li>New flat Fluent app icon with nine colour variants that follow the desktop accent, and a matching package-file icon</li>
+          <li>The application binary is now named aelum-package-installer</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.8.1" date="2026-11-20">
       <description>
         <ul>
