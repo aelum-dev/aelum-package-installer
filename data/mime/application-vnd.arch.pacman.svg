@@ -1,68 +1,20 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <!-- The icon for a package FILE (.pkg.tar.*), installed as
        hicolor/scalable/mimetypes/application-vnd.arch.pacman.svg: that is
        the first name g_content_type_get_icon() puts on the list for the
        custom MIME type, so a theme with no entry of its own (Fluent, the
        Aelum theme, ships none for this type) falls through to hicolor and
-       lands here. Same download-box artwork as the app icon — this file
-       type is the app's own, and a box is what it says on the box.
-       512 pt artboard, the box scaled up to fill it: centred on x = 256,
-       lid top y = 43, baseline y = 469, no ground shadow. The lid overhangs
-       the body, whose top corners are therefore square.
-       Lid #c6a3d2 → #9e6ca6, body #7b4c86 → #45294f (the lid's cast shadow
-       is extra stops in that ramp, not another object), seam #643e6f →
-       #3a2145, glyph #ddcbe4 → #c6b0ce, tray #d9c6e2 at 82 %. Gradients
-       only — no filters, no bitmap.
-       Fills are the export's CSS classes; width/height are added so the file
-       carries an intrinsic size like every other hicolor icon. -->
-  <defs>
-    <style>
-      .cls-1{fill:url(#linear-gradient-1)}
-      .cls-2{fill:url(#linear-gradient-2)}
-      .cls-3{fill:url(#linear-gradient-3)}
-      .cls-4{fill:#d9c6e2;opacity:0.82}
-      .cls-5{fill:url(#linear-gradient-4)}
-    </style>
-    <linearGradient id="linear-gradient-1" x1="255.855" y1="136.265" x2="255.855" y2="468.628" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#5a3765"/>
-      <stop offset="0.02" stop-color="#623c6d"/>
-      <stop offset="0.05" stop-color="#6b4276"/>
-      <stop offset="0.09" stop-color="#73477e"/>
-      <stop offset="0.14" stop-color="#73477e"/>
-      <stop offset="0.2" stop-color="#70457b"/>
-      <stop offset="0.28" stop-color="#6c4277"/>
-      <stop offset="0.5" stop-color="#603a6a"/>
-      <stop offset="1" stop-color="#45294f"/>
-    </linearGradient>
-    <linearGradient id="linear-gradient-2" x1="255.855" y1="136.265" x2="255.855" y2="468.628" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#4b2e55"/>
-      <stop offset="0.02" stop-color="#51315b"/>
-      <stop offset="0.05" stop-color="#583663"/>
-      <stop offset="0.09" stop-color="#5e3a69"/>
-      <stop offset="0.14" stop-color="#5e3a69"/>
-      <stop offset="0.2" stop-color="#5c3867"/>
-      <stop offset="0.28" stop-color="#583663"/>
-      <stop offset="0.5" stop-color="#4f305a"/>
-      <stop offset="1" stop-color="#3a2145"/>
-    </linearGradient>
-    <linearGradient id="linear-gradient-3" x1="256" y1="43.372" x2="256" y2="142.745" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#c6a3d2"/>
-      <stop offset="0.5" stop-color="#b288bc"/>
-      <stop offset="1" stop-color="#9e6ca6"/>
-    </linearGradient>
-    <linearGradient id="linear-gradient-4" x1="255.855" y1="205.088" x2="255.855" y2="362.272" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ddcbe4"/>
-      <stop offset="0.5" stop-color="#d2bed9"/>
-      <stop offset="1" stop-color="#c6b0ce"/>
-    </linearGradient>
-  </defs>
+       lands here. Same flat download-box artwork as the app icon's base
+       form — this file type is the app's own, and a box is what it says on
+       the box.
+       512 pt artboard: solid purple tile (#8c5797) on Fluent's tile grid
+       (432 pt tile, 40 pt inset, r = 96), with a white lid, box outline and
+       down arrow. Flat fills only — no gradients, filters, or bitmap.
+       width/height carry an intrinsic hicolor size. -->
   <title>download-box</title>
-  <g id="Layer_1" data-name="Layer 1">
-    <path id="Box_body" data-name="Box body" d="M30.538 136.265 L481.17 136.265 L481.17 445.752 C481.17 458.385 470.834 468.628 458.083 468.628 L53.625 468.628 C40.875 468.628 30.538 458.385 30.538 445.752 Z" class="cls-1"/>
-    <rect id="Front_seam" data-name="Front seam" x="212.146" y="136.265" width="89.45" height="332.363" class="cls-2"/>
-    <path id="Box_lid" data-name="Box lid" d="M40.218 43.372 L471.782 43.372 C484.532 43.372 494.869 53.614 494.869 66.248 L494.869 131.307 C494.869 137.624 489.701 142.745 483.325 142.745 L28.675 142.745 C22.299 142.745 17.131 137.624 17.131 131.307 L17.131 66.248 C17.131 53.614 27.468 43.372 40.218 43.372 Z" class="cls-3"/>
-    <path id="Tray" d="M178.264 357.168 C178.264 356.057 179.175 355.154 180.297 355.154 L200.627 355.154 C201.749 355.154 202.66 356.057 202.66 357.168 L202.66 384.026 C202.66 379.946 199.322 376.641 195.205 376.641 L316.503 376.641 C312.386 376.641 309.049 379.946 309.049 384.026 L309.049 357.168 C309.049 356.057 309.96 355.154 311.082 355.154 L331.412 355.154 C332.534 355.154 333.445 356.057 333.445 357.168 L333.445 392.755 C333.445 396.834 330.107 400.141 325.99 400.141 L185.718 400.141 C181.6 400.141 178.264 396.834 178.264 392.755 Z" class="cls-4"/>
-    <path id="Arrow" d="M231.121 211.131 C231.121 207.794 233.851 205.088 237.219 205.088 L274.49 205.088 C277.857 205.088 280.588 207.794 280.588 211.131 L280.588 293.718 C280.588 293.162 280.133 292.71 279.572 292.71 L307.724 292.71 C313.061 292.71 315.824 299.023 312.175 302.885 L260.506 357.565 C258.097 360.114 254.017 360.116 251.605 357.57 L199.828 302.888 C196.174 299.029 198.935 292.71 204.276 292.71 L232.137 292.71 C231.576 292.71 231.121 293.162 231.121 293.718 Z" class="cls-5"/>
-  </g>
+  <rect x="40" y="40" width="432" height="432" rx="96" ry="96" fill="#8c5797"/>
+  <rect x="128" y="200" width="256" height="196" rx="44" ry="44" fill="none" stroke="#ffffff" stroke-width="28"/>
+  <rect x="104" y="140" width="304" height="64" rx="32" ry="32" fill="#ffffff"/>
+  <path d="M 256 246 L 256 324" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round"/>
+  <path d="M 210 280 L 256 326 L 302 280" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
