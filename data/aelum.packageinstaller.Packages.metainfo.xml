@@ -33,6 +33,13 @@
     <binary>aelum-package-installer</binary>
   </provides>
   <releases>
+    <release version="0.9.1" date="2026-12-27">
+      <description>
+        <ul>
+          <li>Fixed the app icon not following the desktop Fluent colour theme: install and upgrade now refresh every Fluent icon cache</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.9.0" date="2026-12-27">
       <description>
         <ul>
