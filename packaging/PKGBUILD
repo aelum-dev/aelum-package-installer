@@ -12,6 +12,9 @@ pkgrel=1
 pkgdesc='GTK4/libadwaita package manager for the Aelum desktop'
 arch=('x86_64')
 license=('GPL-3.0-only')
+# Post-install/upgrade/remove icon-cache refresh; referenced from the PKGBUILD
+# so makepkg packs it as .INSTALL (bare functions in a PKGBUILD are ignored).
+install=aelum-package-installer.install
 # gtk4/libadwaita are linked by the binary; pkexec (polkit) is how it
 # reaches root: the helper it authenticates is this crate's second binary
 # (src/bin/) — compiled on purpose, a script under pkexec runs as root
@@ -103,25 +106,4 @@ package() {
     done
     install -Dm644 data/aelum.packageinstaller.Packages.metainfo.xml \
         "$pkgdir/usr/share/metainfo/aelum.packageinstaller.Packages.metainfo.xml"
-}
-
-# Fluent ships prebuilt icon-theme.cache files and GTK4 reads those instead of
-# rescanning, so the variant caches must be rebuilt after our icons land.
-_update_icon_caches() {
-    for dir in /usr/share/icons/Fluent /usr/share/icons/Fluent-* /usr/share/icons/hicolor; do
-        [[ -f "$dir/index.theme" ]] || continue
-        gtk-update-icon-cache -q -f -t "$dir" 2>/dev/null || true
-    done
-}
-
-post_install() {
-    _update_icon_caches
-}
-
-post_upgrade() {
-    _update_icon_caches
-}
-
-post_remove() {
-    _update_icon_caches
 }

@@ -1,0 +1,20 @@
+# Run after this package's files land (or leave) so Fluent's prebuilt icon-theme
+# caches include the package manager's variant in every colour and mode.
+_update_icon_caches() {
+    for dir in /usr/share/icons/Fluent /usr/share/icons/Fluent-* /usr/share/icons/hicolor; do
+        [[ -f "$dir/index.theme" ]] || continue
+        gtk-update-icon-cache -q -f -t "$dir" 2>/dev/null || true
+    done
+}
+
+post_install() {
+    _update_icon_caches
+}
+
+post_upgrade() {
+    _update_icon_caches
+}
+
+post_remove() {
+    _update_icon_caches
+}
