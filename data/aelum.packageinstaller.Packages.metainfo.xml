@@ -33,6 +33,14 @@
     <binary>aelum-package-installer</binary>
   </provides>
   <releases>
+    <release version="0.10.0" date="2026-12-28">
+      <description>
+        <ul>
+          <li>All package operations now run through the aelum-packages service instead of a local helper, so installs, removals, refreshes and firmware writes share one privileged path</li>
+          <li>The last database refresh date now appears in the Updates page's up-to-date state instead of the header</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.9.1" date="2026-12-27">
       <description>
         <ul>
