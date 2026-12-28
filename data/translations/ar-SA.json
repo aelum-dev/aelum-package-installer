@@ -116,7 +116,7 @@
   "txnlog.done": "تمّت.",
   "txnlog.failed": "فشلت (رمز الخروج {code}).",
   "txn.summaryRefresh": "تحديث قواعد بيانات الحزم…",
-  "txn.timedOut": "انتهت مهلة المزامنة بعد {seconds} ثانية — قد تكون المرايا غير متاحة. جرّب «تحديث المرايا» من القائمة ثم أعد التحديث.",
+  "txn.timedOut": "انتهت مهلة المزامنة بعد {seconds} ثانية — قد تكون المرايا غير متاحة. جرّب «تحديث المرايا» من الإعدادات ثم أعد التحديث.",
   "txn.summaryInstall": "تثبيت {names}…",
   "txn.summaryRemove": "إزالة {names}…",
   "txn.summaryUpgrade": "تحديث جميع الحزم…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "عدد الساعات بين فحوصات الخلفية.",
   "settings.time": "وقت الفحص",
   "settings.timeBody": "التوقيت المحلي لليوم لإجراء الفحص (صيغة 24 ساعة).",
-  "settings.keys": "مفاتيح التوقيع",
   "toast.settingsLoad": "تعذّرت قراءة إعدادات التحديث: {error}",
-  "toast.settingsSave": "تعذّر حفظ إعدادات التحديث: {error}"
+  "toast.settingsSave": "تعذّر حفظ إعدادات التحديث: {error}",
+  "action.check": "فحص",
+  "settings.maintenance": "الصيانة",
+  "settings.checkUpdates": "التحقق من التحديثات الآن",
+  "settings.checkUpdatesBody": "تحديث قواعد بيانات الحزم والبحث عن حزم أحدث."
 }

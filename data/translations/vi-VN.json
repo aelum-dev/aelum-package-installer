@@ -116,7 +116,7 @@
   "txnlog.done": "Hoàn tất.",
   "txnlog.failed": "Thất bại (mã thoát {code}).",
   "txn.summaryRefresh": "Đang làm mới cơ sở dữ liệu gói…",
-  "txn.timedOut": "Đồng bộ đã hết thời gian sau {seconds} giây — có thể không kết nối được với các mirror. Hãy thử “Cập nhật mirror” trong menu rồi làm mới lại.",
+  "txn.timedOut": "Đồng bộ đã hết thời gian sau {seconds} giây — có thể không kết nối được với các mirror. Hãy thử “Cập nhật mirror” trong Cài đặt rồi làm mới lại.",
   "txn.summaryInstall": "Đang cài đặt {names}…",
   "txn.summaryRemove": "Đang gỡ {names}…",
   "txn.summaryUpgrade": "Đang cập nhật tất cả gói…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "Số giờ giữa các lần kiểm tra chạy nền.",
   "settings.time": "Thời gian kiểm tra",
   "settings.timeBody": "Giờ địa phương trong ngày để kiểm tra (định dạng 24 giờ).",
-  "settings.keys": "Khóa ký",
   "toast.settingsLoad": "Không thể đọc cài đặt cập nhật: {error}",
-  "toast.settingsSave": "Không thể lưu cài đặt cập nhật: {error}"
+  "toast.settingsSave": "Không thể lưu cài đặt cập nhật: {error}",
+  "action.check": "Kiểm tra",
+  "settings.maintenance": "Bảo trì",
+  "settings.checkUpdates": "Kiểm tra cập nhật ngay",
+  "settings.checkUpdatesBody": "Làm mới cơ sở dữ liệu gói và tìm các gói mới hơn."
 }

@@ -116,7 +116,7 @@
   "txnlog.done": "Voltooid.",
   "txnlog.failed": "Mislukt (afsluitcode {code}).",
   "txn.summaryRefresh": "Pakketdatabases verversen…",
-  "txn.timedOut": "Synchronisatie afgebroken na {seconds} seconden — de mirrors zijn mogelijk onbereikbaar. Probeer „Mirrors bijwerken” in het menu en vernieuw daarna opnieuw.",
+  "txn.timedOut": "Synchronisatie afgebroken na {seconds} seconden — de mirrors zijn mogelijk onbereikbaar. Probeer „Mirrors bijwerken” in Instellingen en vernieuw daarna opnieuw.",
   "txn.summaryInstall": "{names} installeren…",
   "txn.summaryRemove": "{names} verwijderen…",
   "txn.summaryUpgrade": "Alle pakketten bijwerken…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "Uren tussen achtergrondcontroles.",
   "settings.time": "Controletijd",
   "settings.timeBody": "Lokale tijd van de dag voor de controle (24-uursklok).",
-  "settings.keys": "Ondertekeningssleutels",
   "toast.settingsLoad": "Kan de updateinstellingen niet lezen: {error}",
-  "toast.settingsSave": "Kan de updateinstellingen niet opslaan: {error}"
+  "toast.settingsSave": "Kan de updateinstellingen niet opslaan: {error}",
+  "action.check": "Controleren",
+  "settings.maintenance": "Onderhoud",
+  "settings.checkUpdates": "Nu op updates controleren",
+  "settings.checkUpdatesBody": "De pakketdatabases vernieuwen en zoeken naar nieuwere pakketten."
 }

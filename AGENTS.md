@@ -416,12 +416,14 @@ the same service transaction path, so the build streams into one log dialog.
 - **The Settings page edits the package service, never the file.** It carries
   the background update checker's schedule — an automatic-checks switch, the
   interval in hours (1..720), and the 24-hour local check time, shown as two
-  zero-padded spin buttons — and the signing-key repair that moved here from
-  the "⋯" menu (same confirm, same polkit action). The repair rebuilds the
-  keyring from the installed key files, updates `archlinux-keyring` from the
-  mirrors so a months-old system gets newer signing keys, and reloads them;
-  no other package is changed, and it needs network access. Values arrive
-  through
+  zero-padded spin buttons — and a Maintenance group with the three manual
+  acts: **Check for updates now** (`Txn::Refresh`, the same check as the
+  header button), **Update mirrors** (the mirror picker dialog, moved here
+  from the "⋯" menu), and the signing-key repair moved here from the "⋯" menu
+  (same confirm, same polkit action). The repair rebuilds the keyring from the
+  installed key files, updates `archlinux-keyring` from the mirrors so a
+  months-old system gets newer signing keys, and reloads them; no other
+  package is changed, and it needs network access. Values arrive through
   `GetUpdateSettings` on a worker and are saved back through
   `SetUpdateSettings`; the service writes `packages.json` through
   `aelum-config` (preserving unrelated keys) and reschedules the running
@@ -614,12 +616,12 @@ the same service transaction path, so the build streams into one log dialog.
   and silently answer the virtual forever after), then the requested names
   Explicit — one job, one log (`txn::run_all`). A single candidate or an
   already-installed provider is never asked about — pacman would not ask either.
-- **The "⋯" menu holds the app-level acts** — Update mirrors, About, Exit —
-  and they are `app.` actions because the manager's window is one-shot while
-  the acts outlive it. About is the stock `AdwAboutDialog` (the icon button's
-  old job); its entry reuses `about.label`, and it parents to the open window
-  because only the menu reaches it, and the menu lives in that window. Update
-  mirrors asks its one question over the installer's
+- **The "⋯" menu holds the app-level acts** — About, Exit — and they are
+  `app.` actions because the manager's window is one-shot while the acts
+  outlive it. About is the stock `AdwAboutDialog` (the icon button's old
+  job); its entry reuses `about.label`, and it parents to the open window
+  because only the menu reaches it, and the menu lives in that window.
+  Update mirrors — on the Settings page — asks its one question over the installer's
   region table (`countries.rs`: its 73 countries + Worldwide, first),
   fuzzy-filtered by a search entry — AdwComboRow's built-in search is
   substring-only and its custom-match hook is not bound in libadwaita 0.9,

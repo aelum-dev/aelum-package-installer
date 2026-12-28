@@ -116,7 +116,7 @@
   "txnlog.done": "Completata.",
   "txnlog.failed": "Fallita (codice di uscita {code}).",
   "txn.summaryRefresh": "Aggiornamento dei database dei pacchetti…",
-  "txn.timedOut": "Sincronizzazione scaduta dopo {seconds} secondi: i mirror potrebbero non essere raggiungibili. Prova «Aggiorna mirror» nel menu, poi aggiorna di nuovo.",
+  "txn.timedOut": "Sincronizzazione scaduta dopo {seconds} secondi: i mirror potrebbero non essere raggiungibili. Prova «Aggiorna mirror» nelle impostazioni, poi aggiorna di nuovo.",
   "txn.summaryInstall": "Installazione di {names}…",
   "txn.summaryRemove": "Rimozione di {names}…",
   "txn.summaryUpgrade": "Aggiornamento di tutti i pacchetti…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "Ore tra i controlli in background.",
   "settings.time": "Ora del controllo",
   "settings.timeBody": "Ora locale del controllo (formato 24 ore).",
-  "settings.keys": "Chiavi di firma",
   "toast.settingsLoad": "Impossibile leggere le impostazioni degli aggiornamenti: {error}",
-  "toast.settingsSave": "Impossibile salvare le impostazioni degli aggiornamenti: {error}"
+  "toast.settingsSave": "Impossibile salvare le impostazioni degli aggiornamenti: {error}",
+  "action.check": "Controlla",
+  "settings.maintenance": "Manutenzione",
+  "settings.checkUpdates": "Controlla ora gli aggiornamenti",
+  "settings.checkUpdatesBody": "Aggiorna i database dei pacchetti e cerca pacchetti più recenti."
 }

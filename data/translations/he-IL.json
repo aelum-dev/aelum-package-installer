@@ -116,7 +116,7 @@
   "txnlog.done": "הושלם.",
   "txnlog.failed": "נכשל (קוד יציאה {code}).",
   "txn.summaryRefresh": "רענון מאגרי החבילות…",
-  "txn.timedOut": "הסנכרון חרג מהזמן הקצוב לאחר {seconds} שניות — ייתכן שהאטומים אינם זמינים. נסו את «עדכון אטומים» בתפריט ואז רעננו שוב.",
+  "txn.timedOut": "הסנכרון חרג מהזמן הקצוב לאחר {seconds} שניות — ייתכן שהאטומים אינם זמינים. נסו את «עדכון אטומים» בהגדרות ואז רעננו שוב.",
   "txn.summaryInstall": "מתקין את {names}…",
   "txn.summaryRemove": "מסיר את {names}…",
   "txn.summaryUpgrade": "מעדכן את כל החבילות…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "שעות בין בדיקות רקע.",
   "settings.time": "זמן בדיקה",
   "settings.timeBody": "השעה המקומית ביום לבדיקה (תבנית 24 שעות).",
-  "settings.keys": "מפתחות חתימה",
   "toast.settingsLoad": "לא ניתן היה לקרוא את הגדרות העדכון: {error}",
-  "toast.settingsSave": "לא ניתן היה לשמור את הגדרות העדכון: {error}"
+  "toast.settingsSave": "לא ניתן היה לשמור את הגדרות העדכון: {error}",
+  "action.check": "בדיקה",
+  "settings.maintenance": "תחזוקה",
+  "settings.checkUpdates": "בדוק עדכונים עכשיו",
+  "settings.checkUpdatesBody": "רענן את מסדי נתוני החבילות וחפש חבילות חדשות יותר."
 }

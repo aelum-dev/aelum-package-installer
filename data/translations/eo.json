@@ -116,7 +116,7 @@
   "txnlog.done": "Finita.",
   "txnlog.failed": "Malsukcesis (elira kodo {code}).",
   "txn.summaryRefresh": "Refreŝigado de la pakaĵaj datumbazoj…",
-  "txn.timedOut": "La sinkronigo tempolimiĝis post {seconds} sekundoj — eble la speguloj ne estas alireblaj. Provu «Ĝisdatigi spegulojn» en la menuo kaj poste reŝargu.",
+  "txn.timedOut": "La sinkronigo tempolimiĝis post {seconds} sekundoj — eble la speguloj ne estas alireblaj. Provu «Ĝisdatigi spegulojn» en la agordoj kaj poste reŝargu.",
   "txn.summaryInstall": "Instalado de {names}…",
   "txn.summaryRemove": "Forigado de {names}…",
   "txn.summaryUpgrade": "Ĝisdatigo de ĉiuj pakaĵoj…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "Horoj inter fonaj kontroloj.",
   "settings.time": "Kontrola horo",
   "settings.timeBody": "Loka horo de la tago por la kontrolo (24-hora formato).",
-  "settings.keys": "Subskribaj ŝlosiloj",
   "toast.settingsLoad": "Ne eblis legi la ĝisdatigajn agordojn: {error}",
-  "toast.settingsSave": "Ne eblis konservi la ĝisdatigajn agordojn: {error}"
+  "toast.settingsSave": "Ne eblis konservi la ĝisdatigajn agordojn: {error}",
+  "action.check": "Kontroli",
+  "settings.maintenance": "Prizorgado",
+  "settings.checkUpdates": "Kontroli ĝisdatigojn nun",
+  "settings.checkUpdatesBody": "Refreŝigi la pakaĵajn datumbazojn kaj serĉi pli novajn pakaĵojn."
 }

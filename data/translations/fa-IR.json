@@ -116,7 +116,7 @@
   "txnlog.done": "انجام شد.",
   "txnlog.failed": "ناموفق (کد خروج {code}).",
   "txn.summaryRefresh": "نوسازی پایگاه‌های داده بسته‌ها…",
-  "txn.timedOut": "همگام‌سازی پس از {seconds} ثانیه به مهلت رسید — شاید آینه‌ها در دسترس نباشند. «به‌روزرسانی آینه‌ها» را از منو امتحان کنید و دوباره بخوانید.",
+  "txn.timedOut": "همگام‌سازی پس از {seconds} ثانیه به مهلت رسید — شاید آینه‌ها در دسترس نباشند. «به‌روزرسانی آینه‌ها» را از تنظیمات امتحان کنید و دوباره بخوانید.",
   "txn.summaryInstall": "در حال نصب {names}…",
   "txn.summaryRemove": "در حال حذف {names}…",
   "txn.summaryUpgrade": "در حال به‌روزرسانی همه بسته‌ها…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "ساعت میان بررسی‌های پس‌زمینه.",
   "settings.time": "زمان بررسی",
   "settings.timeBody": "ساعت محلی روز برای بررسی (قالب ۲۴ ساعته).",
-  "settings.keys": "کلیدهای امضا",
   "toast.settingsLoad": "خواندن تنظیمات به‌روزرسانی ممکن نشد: {error}",
-  "toast.settingsSave": "ذخیرهٔ تنظیمات به‌روزرسانی ممکن نشد: {error}"
+  "toast.settingsSave": "ذخیرهٔ تنظیمات به‌روزرسانی ممکن نشد: {error}",
+  "action.check": "بررسی",
+  "settings.maintenance": "نگهداری",
+  "settings.checkUpdates": "بررسی به‌روزرسانی‌ها همین حالا",
+  "settings.checkUpdatesBody": "پایگاه‌های دادهٔ بسته‌ها را تازه کنید و بسته‌های تازه‌تر را جستجو کنید."
 }

@@ -116,7 +116,7 @@
   "txnlog.done": "Done.",
   "txnlog.failed": "Failed (exit {code}).",
   "txn.summaryRefresh": "Refreshing package databases…",
-  "txn.timedOut": "Sync timed out after {seconds} seconds — the mirrors may be unreachable. Try Update mirrors in the menu, then refresh again.",
+  "txn.timedOut": "Sync timed out after {seconds} seconds — the mirrors may be unreachable. Try Update mirrors in Settings, then refresh again.",
   "txn.summaryInstall": "Installing {names}…",
   "txn.summaryRemove": "Removing {names}…",
   "txn.summaryUpgrade": "Updating all packages…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "Hours between background checks.",
   "settings.time": "Check time",
   "settings.timeBody": "Local time of day for the check (24-hour).",
-  "settings.keys": "Signing keys",
   "toast.settingsLoad": "Could not read the update settings: {error}",
-  "toast.settingsSave": "Could not save the update settings: {error}"
+  "toast.settingsSave": "Could not save the update settings: {error}",
+  "action.check": "Check",
+  "settings.maintenance": "Maintenance",
+  "settings.checkUpdates": "Check for updates now",
+  "settings.checkUpdatesBody": "Refresh the package databases and look for newer packages."
 }

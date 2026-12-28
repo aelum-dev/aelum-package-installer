@@ -116,7 +116,7 @@
   "txnlog.done": "Fet.",
   "txnlog.failed": "Ha fallat (codi de sortida {code}).",
   "txn.summaryRefresh": "S'estan actualitzant les bases de dades de paquets…",
-  "txn.timedOut": "La sincronització ha superat els {seconds} segons — pot ser que els miralls no siguin accessibles. Proveu «Actualitza els miralls» al menú i torneu a actualitzar.",
+  "txn.timedOut": "La sincronització ha superat els {seconds} segons — pot ser que els miralls no siguin accessibles. Proveu «Actualitza els miralls» a la configuració i torneu a actualitzar.",
   "txn.summaryInstall": "S'estan instal·lant {names}…",
   "txn.summaryRemove": "S'estan suprimint {names}…",
   "txn.summaryUpgrade": "S'estan actualitzant tots els paquets…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "Hores entre les comprovacions en segon pla.",
   "settings.time": "Hora de comprovació",
   "settings.timeBody": "Hora local del dia per a la comprovació (format de 24 hores).",
-  "settings.keys": "Claus de signatura",
   "toast.settingsLoad": "No s’ha pogut llegir la configuració d’actualitzacions: {error}",
-  "toast.settingsSave": "No s’ha pogut desar la configuració d’actualitzacions: {error}"
+  "toast.settingsSave": "No s’ha pogut desar la configuració d’actualitzacions: {error}",
+  "action.check": "Comprova",
+  "settings.maintenance": "Manteniment",
+  "settings.checkUpdates": "Comprova les actualitzacions ara",
+  "settings.checkUpdatesBody": "Actualitza les bases de dades de paquets i cerca paquets més recents."
 }

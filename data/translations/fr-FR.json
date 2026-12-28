@@ -116,7 +116,7 @@
   "txnlog.done": "Terminé.",
   "txnlog.failed": "Échec (code de sortie {code}).",
   "txn.summaryRefresh": "Actualisation des bases de données de paquets…",
-  "txn.timedOut": "La synchronisation a expiré au bout de {seconds} secondes — les miroirs sont peut-être injoignables. Essayez « Mettre à jour les miroirs » dans le menu, puis actualisez.",
+  "txn.timedOut": "La synchronisation a expiré au bout de {seconds} secondes — les miroirs sont peut-être injoignables. Essayez « Mettre à jour les miroirs » dans les paramètres, puis actualisez.",
   "txn.summaryInstall": "Installation de {names}…",
   "txn.summaryRemove": "Suppression de {names}…",
   "txn.summaryUpgrade": "Mise à jour de tous les paquets…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "Heures entre les vérifications en arrière-plan.",
   "settings.time": "Heure de vérification",
   "settings.timeBody": "Heure locale de la vérification (format 24 h).",
-  "settings.keys": "Clés de signature",
   "toast.settingsLoad": "Impossible de lire les paramètres de mise à jour : {error}",
-  "toast.settingsSave": "Impossible d’enregistrer les paramètres de mise à jour : {error}"
+  "toast.settingsSave": "Impossible d’enregistrer les paramètres de mise à jour : {error}",
+  "action.check": "Vérifier",
+  "settings.maintenance": "Maintenance",
+  "settings.checkUpdates": "Rechercher les mises à jour maintenant",
+  "settings.checkUpdatesBody": "Actualiser les bases de paquets et rechercher des paquets plus récents."
 }

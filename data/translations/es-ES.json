@@ -116,7 +116,7 @@
   "txnlog.done": "Hecho.",
   "txnlog.failed": "Falló (código de salida {code}).",
   "txn.summaryRefresh": "Refrescando las bases de datos de paquetes…",
-  "txn.timedOut": "La sincronización superó los {seconds} segundos; puede que los espejos no sean accesibles. Prueba «Actualizar espejos» en el menú y vuelve a actualizar.",
+  "txn.timedOut": "La sincronización superó los {seconds} segundos; puede que los espejos no sean accesibles. Prueba «Actualizar espejos» en la configuración y vuelve a actualizar.",
   "txn.summaryInstall": "Instalando {names}…",
   "txn.summaryRemove": "Quitando {names}…",
   "txn.summaryUpgrade": "Actualizando todos los paquetes…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "Horas entre las comprobaciones en segundo plano.",
   "settings.time": "Hora de comprobación",
   "settings.timeBody": "Hora local de la comprobación (formato de 24 horas).",
-  "settings.keys": "Claves de firma",
   "toast.settingsLoad": "No se pudo leer la configuración de actualizaciones: {error}",
-  "toast.settingsSave": "No se pudo guardar la configuración de actualizaciones: {error}"
+  "toast.settingsSave": "No se pudo guardar la configuración de actualizaciones: {error}",
+  "action.check": "Comprobar",
+  "settings.maintenance": "Mantenimiento",
+  "settings.checkUpdates": "Buscar actualizaciones ahora",
+  "settings.checkUpdatesBody": "Actualizar las bases de datos de paquetes y buscar paquetes más recientes."
 }

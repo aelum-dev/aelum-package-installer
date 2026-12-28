@@ -15,6 +15,7 @@ use super::app::Ui;
 use crate::client::PackagesClient;
 use crate::i18n;
 use crate::settings::{self, CheckTime, Preferences};
+use crate::txn::Txn;
 
 #[derive(Clone)]
 pub struct Page {
@@ -92,9 +93,40 @@ pub fn build(ui: &Ui) -> (Page, adw::PreferencesPage) {
     updates_group.add(&time_row);
     root.add(&updates_group);
 
-    let keys_group = adw::PreferencesGroup::builder()
-        .title(i18n::t("settings.keys"))
+    let maintenance_group = adw::PreferencesGroup::builder()
+        .title(i18n::t("settings.maintenance"))
         .build();
+
+    let check_row = adw::ActionRow::builder()
+        .title(i18n::t("settings.checkUpdates"))
+        .subtitle(i18n::t("settings.checkUpdatesBody"))
+        .build();
+    let check = gtk::Button::builder()
+        .label(i18n::t("action.check"))
+        .valign(gtk::Align::Center)
+        .build();
+    {
+        let ui = ui.clone();
+        check.connect_clicked(move |_| ui.start_txn(Txn::Refresh));
+    }
+    check_row.add_suffix(&check);
+    maintenance_group.add(&check_row);
+
+    let mirrors_row = adw::ActionRow::builder()
+        .title(i18n::t("mirrors.title"))
+        .subtitle(i18n::t("mirrors.body"))
+        .build();
+    let mirrors = gtk::Button::builder()
+        .label(i18n::t("action.update"))
+        .valign(gtk::Align::Center)
+        .build();
+    {
+        let ui = ui.clone();
+        mirrors.connect_clicked(move |_| ui.update_mirrors());
+    }
+    mirrors_row.add_suffix(&mirrors);
+    maintenance_group.add(&mirrors_row);
+
     let keys_row = adw::ActionRow::builder()
         .title(i18n::t("keyring.menu"))
         .subtitle(i18n::t("keyring.body"))
@@ -109,8 +141,8 @@ pub fn build(ui: &Ui) -> (Page, adw::PreferencesPage) {
         repair.connect_clicked(move |_| ui.fix_keyring());
     }
     keys_row.add_suffix(&repair);
-    keys_group.add(&keys_row);
-    root.add(&keys_group);
+    maintenance_group.add(&keys_row);
+    root.add(&maintenance_group);
 
     let page = Page {
         enabled: enabled.clone(),

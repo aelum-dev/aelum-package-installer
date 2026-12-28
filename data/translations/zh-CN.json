@@ -116,7 +116,7 @@
   "txnlog.done": "完成。",
   "txnlog.failed": "失败（退出码 {code}）。",
   "txn.summaryRefresh": "正在刷新软件包数据库…",
-  "txn.timedOut": "同步在 {seconds} 秒后超时——镜像源可能无法访问。请在菜单中选择“更新镜像源”，然后重新刷新。",
+  "txn.timedOut": "同步在 {seconds} 秒后超时——镜像源可能无法访问。请在设置中选择“更新镜像源”，然后重新刷新。",
   "txn.summaryInstall": "正在安装 {names}…",
   "txn.summaryRemove": "正在移除 {names}…",
   "txn.summaryUpgrade": "正在更新所有软件包…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "后台检查之间的间隔小时数。",
   "settings.time": "检查时间",
   "settings.timeBody": "执行检查的本地时间（24 小时制）。",
-  "settings.keys": "签名密钥",
   "toast.settingsLoad": "无法读取更新设置：{error}",
-  "toast.settingsSave": "无法保存更新设置：{error}"
+  "toast.settingsSave": "无法保存更新设置：{error}",
+  "action.check": "检查",
+  "settings.maintenance": "维护",
+  "settings.checkUpdates": "立即检查更新",
+  "settings.checkUpdatesBody": "刷新软件包数据库并查找更新的软件包。"
 }

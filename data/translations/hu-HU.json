@@ -116,7 +116,7 @@
   "txnlog.done": "Kész.",
   "txnlog.failed": "Sikertelen (kilépési kód: {code}).",
   "txn.summaryRefresh": "Csomag-adatbázisok frissítése…",
-  "txn.timedOut": "A szinkronizálás {seconds} másodperc után időtúllépésbe ütközött — a tükrök lehet, hogy nem érhetők el. Próbáld a „Tükrek frissítése” pontot a menüben, majd frissítsd újra.",
+  "txn.timedOut": "A szinkronizálás {seconds} másodperc után időtúllépésbe ütközött — a tükrök lehet, hogy nem érhetők el. Próbáld a „Tükrek frissítése” pontot a beállításokban, majd frissítsd újra.",
   "txn.summaryInstall": "{names} telepítése…",
   "txn.summaryRemove": "{names} eltávolítása…",
   "txn.summaryUpgrade": "Minden csomag frissítése…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "Óra a háttérellenőrzések között.",
   "settings.time": "Ellenőrzés időpontja",
   "settings.timeBody": "Helyi idő a nap folyamán az ellenőrzéshez (24 órás formátum).",
-  "settings.keys": "Aláíró kulcsok",
   "toast.settingsLoad": "Nem sikerült beolvasni a frissítési beállításokat: {error}",
-  "toast.settingsSave": "Nem sikerült menteni a frissítési beállításokat: {error}"
+  "toast.settingsSave": "Nem sikerült menteni a frissítési beállításokat: {error}",
+  "action.check": "Ellenőrzés",
+  "settings.maintenance": "Karbantartás",
+  "settings.checkUpdates": "Frissítések keresése most",
+  "settings.checkUpdatesBody": "A csomagadatbázisok frissítése és újabb csomagok keresése."
 }

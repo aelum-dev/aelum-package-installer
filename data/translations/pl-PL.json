@@ -116,7 +116,7 @@
   "txnlog.done": "Gotowe.",
   "txnlog.failed": "Nie powiodło się (kod {code}).",
   "txn.summaryRefresh": "Odświeżanie baz pakietów…",
-  "txn.timedOut": "Synchronizacja przekroczyła limit {seconds} s — serwery lustrzane mogą być niedostępne. Spróbuj pozycji „Aktualizuj listę serwerów” w menu i odśwież ponownie.",
+  "txn.timedOut": "Synchronizacja przekroczyła limit {seconds} s — serwery lustrzane mogą być niedostępne. Spróbuj pozycji „Aktualizuj listę serwerów” w ustawieniach i odśwież ponownie.",
   "txn.summaryInstall": "Instalowanie {names}…",
   "txn.summaryRemove": "Usuwanie {names}…",
   "txn.summaryUpgrade": "Aktualizowanie wszystkich pakietów…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "Liczba godzin między sprawdzeniami w tle.",
   "settings.time": "Czas sprawdzania",
   "settings.timeBody": "Lokalna godzina sprawdzania (format 24-godzinny).",
-  "settings.keys": "Klucze podpisu",
   "toast.settingsLoad": "Nie udało się odczytać ustawień aktualizacji: {error}",
-  "toast.settingsSave": "Nie udało się zapisać ustawień aktualizacji: {error}"
+  "toast.settingsSave": "Nie udało się zapisać ustawień aktualizacji: {error}",
+  "action.check": "Sprawdź",
+  "settings.maintenance": "Konserwacja",
+  "settings.checkUpdates": "Sprawdź aktualizacje teraz",
+  "settings.checkUpdatesBody": "Odśwież bazy pakietów i poszukaj nowszych pakietów."
 }

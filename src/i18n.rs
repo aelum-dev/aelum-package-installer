@@ -360,6 +360,7 @@ mod tests {
             "action.close",
             "action.exit",
             "action.repair",
+            "action.check",
             "status.reading",
             "status.refreshing",
             "rows.noMatches",
@@ -468,7 +469,9 @@ mod tests {
             "settings.intervalBody",
             "settings.time",
             "settings.timeBody",
-            "settings.keys",
+            "settings.maintenance",
+            "settings.checkUpdates",
+            "settings.checkUpdatesBody",
             "toast.settingsLoad",
             "toast.settingsSave",
         ] {

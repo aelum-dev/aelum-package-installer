@@ -116,7 +116,7 @@
   "txnlog.done": "Fertig.",
   "txnlog.failed": "Fehlgeschlagen (Exit-Code {code}).",
   "txn.summaryRefresh": "Paketdatenbanken werden aufgefrischt…",
-  "txn.timedOut": "Synchronisierung nach {seconds} Sekunden abgebrochen — die Spiegel sind möglicherweise nicht erreichbar. Versuchen Sie „Spiegel aktualisieren“ im Menü und aktualisieren Sie dann erneut.",
+  "txn.timedOut": "Synchronisierung nach {seconds} Sekunden abgebrochen — die Spiegel sind möglicherweise nicht erreichbar. Versuchen Sie „Spiegel aktualisieren“ in den Einstellungen und aktualisieren Sie dann erneut.",
   "txn.summaryInstall": "{names} werden installiert…",
   "txn.summaryRemove": "{names} werden entfernt…",
   "txn.summaryUpgrade": "Alle Pakete werden aktualisiert…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "Stunden zwischen Hintergrundprüfungen.",
   "settings.time": "Prüfzeitpunkt",
   "settings.timeBody": "Lokale Uhrzeit für die Prüfung (24-Stunden-Format).",
-  "settings.keys": "Signaturschlüssel",
   "toast.settingsLoad": "Die Aktualisierungseinstellungen konnten nicht gelesen werden: {error}",
-  "toast.settingsSave": "Die Aktualisierungseinstellungen konnten nicht gespeichert werden: {error}"
+  "toast.settingsSave": "Die Aktualisierungseinstellungen konnten nicht gespeichert werden: {error}",
+  "action.check": "Prüfen",
+  "settings.maintenance": "Wartung",
+  "settings.checkUpdates": "Jetzt nach Aktualisierungen suchen",
+  "settings.checkUpdatesBody": "Paketdatenbanken auffrischen und nach neueren Paketen suchen."
 }

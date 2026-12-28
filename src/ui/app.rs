@@ -406,7 +406,7 @@ impl Ui {
         self.run_txn(txn, quiet, false);
     }
 
-    /// The "⋯" menu's mirror update: the question, the country, the spinner.
+    /// The Settings page's mirror update: the question, the country, the spinner.
     /// The dialog owns the flow — its own steps through the one polkit
     /// action, gated on the same `running` flag every transaction obeys.
     pub fn update_mirrors(&self) {

@@ -116,7 +116,7 @@
   "txnlog.done": "完成。",
   "txnlog.failed": "失敗（結束碼 {code}）。",
   "txn.summaryRefresh": "正在重新整理軟體包資料庫…",
-  "txn.timedOut": "同步在 {seconds} 秒後逾時——鏡像來源可能無法連線。請在功能表中選取「更新鏡像來源」，然後重新整理。",
+  "txn.timedOut": "同步在 {seconds} 秒後逾時——鏡像來源可能無法連線。請在設定中選取「更新鏡像來源」，然後重新整理。",
   "txn.summaryInstall": "正在安裝 {names}…",
   "txn.summaryRemove": "正在移除 {names}…",
   "txn.summaryUpgrade": "正在更新所有軟體包…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "背景檢查之間相隔的小時數。",
   "settings.time": "檢查時間",
   "settings.timeBody": "執行檢查的本機時間（24 小時制）。",
-  "settings.keys": "簽章金鑰",
   "toast.settingsLoad": "無法讀取更新設定：{error}",
-  "toast.settingsSave": "無法儲存更新設定：{error}"
+  "toast.settingsSave": "無法儲存更新設定：{error}",
+  "action.check": "檢查",
+  "settings.maintenance": "維護",
+  "settings.checkUpdates": "立即檢查更新",
+  "settings.checkUpdatesBody": "重新整理套件資料庫並尋找更新的套件。"
 }

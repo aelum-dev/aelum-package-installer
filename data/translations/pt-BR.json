@@ -116,7 +116,7 @@
   "txnlog.done": "Concluído.",
   "txnlog.failed": "Falhou (código de saída {code}).",
   "txn.summaryRefresh": "Atualizando os bancos de dados de pacotes…",
-  "txn.timedOut": "A sincronização expirou após {seconds} segundos — os espelhos podem estar inacessíveis. Tente «Atualizar espelhos» no menu e atualize novamente.",
+  "txn.timedOut": "A sincronização expirou após {seconds} segundos — os espelhos podem estar inacessíveis. Tente «Atualizar espelhos» nas configurações e atualize novamente.",
   "txn.summaryInstall": "Instalando {names}…",
   "txn.summaryRemove": "Removendo {names}…",
   "txn.summaryUpgrade": "Atualizando todos os pacotes…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "Horas entre as verificações em segundo plano.",
   "settings.time": "Horário da verificação",
   "settings.timeBody": "Hora local da verificação (formato de 24 horas).",
-  "settings.keys": "Chaves de assinatura",
   "toast.settingsLoad": "Não foi possível ler as configurações de atualização: {error}",
-  "toast.settingsSave": "Não foi possível salvar as configurações de atualização: {error}"
+  "toast.settingsSave": "Não foi possível salvar as configurações de atualização: {error}",
+  "action.check": "Verificar",
+  "settings.maintenance": "Manutenção",
+  "settings.checkUpdates": "Verificar atualizações agora",
+  "settings.checkUpdatesBody": "Atualizar os bancos de dados de pacotes e procurar pacotes mais recentes."
 }

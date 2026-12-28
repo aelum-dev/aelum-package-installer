@@ -116,7 +116,7 @@
   "txnlog.done": "完了しました。",
   "txnlog.failed": "失敗しました（終了コード {code}）。",
   "txn.summaryRefresh": "パッケージデータベースを更新中…",
-  "txn.timedOut": "同期が{seconds}秒でタイムアウトしました。ミラーに接続できない可能性があります。メニューの「ミラーを更新」を試してから、再読み込みしてください。",
+  "txn.timedOut": "同期が{seconds}秒でタイムアウトしました。ミラーに接続できない可能性があります。設定の「ミラーを更新」を試してから、再読み込みしてください。",
   "txn.summaryInstall": "{names} をインストール中…",
   "txn.summaryRemove": "{names} を削除中…",
   "txn.summaryUpgrade": "すべてのパッケージを更新中…",
@@ -173,7 +173,10 @@
   "settings.intervalBody": "バックグラウンド確認の間隔（時間）。",
   "settings.time": "確認時刻",
   "settings.timeBody": "確認を実行するローカル時刻（24時間形式）。",
-  "settings.keys": "署名鍵",
   "toast.settingsLoad": "更新設定を読み込めませんでした: {error}",
-  "toast.settingsSave": "更新設定を保存できませんでした: {error}"
+  "toast.settingsSave": "更新設定を保存できませんでした: {error}",
+  "action.check": "チェック",
+  "settings.maintenance": "メンテナンス",
+  "settings.checkUpdates": "今すぐ更新を確認",
+  "settings.checkUpdatesBody": "パッケージデータベースを更新し、新しいパッケージを探します。"
 }
