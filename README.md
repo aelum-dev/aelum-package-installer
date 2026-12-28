@@ -69,6 +69,9 @@ cargo test -- --ignored                   # real host + real AUR: pacman -Qqe/-Q
                                           # base-devel metapackage, the live RPC format
 cargo clippy --all-targets                # must stay at 0 warnings
 cargo run                                 # GUI (talks to dev.aelum.Packages)
+./scripts/install-aelum-package-installer.sh [--debug] [--no-build]
+                                          # install the binary into /usr/bin
+                                          # (AELUM_BIN_DIR overrides the directory)
 ./scripts/build-pkg.sh [--no-sign]        # Arch package + sha256 + GPG .asc → dist/
 ./scripts/publish-repo.sh dist/<pkg>      # publish to [aelum]
 ./scripts/test-publish-repo.sh            # offline repo-publisher fixture

@@ -675,6 +675,9 @@ cargo test -- --ignored                    # real Arch host + live AUR: pacman -
 cargo clippy --all-targets                 # must stay at 0 warnings
 cargo run                                  # GUI. Reads work from a source tree; transactions
                                            # need the packaged helper (see below)
+./scripts/install-aelum-package-installer.sh [--debug] [--no-build]
+                                         # install the binary into /usr/bin
+                                         # (AELUM_BIN_DIR overrides the directory)
 ./scripts/build-pkg.sh [--no-sign]         # Arch package + sha256 + GPG .asc/.sha256.asc → dist/
 ./scripts/publish-repo.sh dist/<pkg>       # publish one artifact by hand
 ./scripts/test-publish-repo.sh             # offline repo-publisher fixture (no root/network/R2)
