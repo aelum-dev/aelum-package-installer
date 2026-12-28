@@ -56,9 +56,11 @@ pub enum Verb {
     /// through a pipe arrive as unstructured text. One honest creep band,
     /// so the bar never claims a number fwupd does not emit.
     Firmware,
-    /// `pacman-key --init` then `--populate`: pacman-key names no phases and
-    /// prints no counters either — its lines are one per keyring file and one
-    /// per signed key. One honest creep band, like the firmware write.
+    /// `pacman-key --init` / `--populate` plus the `archlinux-keyring` package
+    /// update and a final populate: pacman-key names no phases and prints no
+    /// counters — its lines are one per keyring file and one per signed key —
+    /// and the single package update is folded into the same honest creep band,
+    /// like the firmware write.
     Keyring,
 }
 
@@ -85,7 +87,7 @@ pub enum Phase {
     Firmware,
     /// The whole keyring repair: entered by [`Track::new`] for
     /// [`Verb::Keyring`] and by nothing else — pacman-key's output names no
-    /// phase either, and no line of it may move the band.
+    /// phase and no line of it may move the band.
     Keyring,
     Done,
     Unknown,
@@ -150,8 +152,8 @@ fn bands(verb: Verb) -> Vec<Band> {
         // the write is. `finish()` is what takes it to 1.0.
         Verb::Firmware => &[(Phase::Firmware, 0.00, 1.00)],
         // The same shape for the keyring repair: pacman-key prints one line
-        // per keyring file and one per signed key, which is a count of
-        // nothing the user is waiting on.
+        // per keyring file and one per signed key, and the keyring package
+        // update is one package — a count of nothing the user is waiting on.
         Verb::Keyring => &[(Phase::Keyring, 0.00, 1.00)],
     };
     table

@@ -163,7 +163,7 @@
   "mirrors.failed": "Nem sikerült frissíteni a tükröket.",
   "keyring.menu": "Az aláíró kulcsok javítása",
   "keyring.title": "Javítja az aláíró kulcsokat?",
-  "keyring.body": "A rendszer által telepített minden csomag e kulcsok ellenőrzésén esik át. A kulcsok a gépen már megtalálható kulcsfájlokból épülnek újra. Egy csomag sem kerül hozzáadásra vagy eltávolításra.",
+  "keyring.body": "Minden, e rendszer által telepített csomagot ezekkel a kulcsokkal ellenőrzünk. A kulcsok újraépülnek a gépen lévő kulcsfájlokból, az archlinux-keyring csomag frissül az újabb aláíró kulcsokért, majd a kulcsok újratöltődnek. Más csomagok nem frissülnek; hálózati kapcsolat szükséges.",
   "tabs.settings": "Beállítások",
   "settings.updates": "Háttérfrissítések",
   "settings.updatesBody": "Csomagfrissítések keresése a háttérben, amíg be van jelentkezve.",

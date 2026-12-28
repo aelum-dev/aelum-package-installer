@@ -155,6 +155,13 @@ release you target before changing the code that encodes them.
   bash script with an absolute `#!/usr/bin/bash` shebang that finds `gpg`, `awk`
   and `pacman-conf` through `PATH`: the absolute-path, `env_clear`'d exec is what
   makes running *a script* as root safe here.
+
+  `fix-keyring` runs `--init`, `--populate`, then `pacman -Sy --needed
+  --noconfirm -- archlinux-keyring`, then `--populate` again: the first
+  populate makes the existing keyring usable to verify the package update,
+  and the second imports the newer keys that update brought. The keyring
+  update needs network and only touches `archlinux-keyring`; everything else
+  stays unchanged.
 - **An alpm hook `Depends` value is stored verbatim** (pacman `hook.c` does no
   word splitting): one dependency per line, or the hook never runs.
 - `filesystem` owns `/etc/polkit-1/rules.d` at **750**; `install -D` records a
@@ -410,7 +417,11 @@ the same service transaction path, so the build streams into one log dialog.
   the background update checker's schedule — an automatic-checks switch, the
   interval in hours (1..720), and the 24-hour local check time, shown as two
   zero-padded spin buttons — and the signing-key repair that moved here from
-  the "⋯" menu (same confirm, same polkit action). Values arrive through
+  the "⋯" menu (same confirm, same polkit action). The repair rebuilds the
+  keyring from the installed key files, updates `archlinux-keyring` from the
+  mirrors so a months-old system gets newer signing keys, and reloads them;
+  no other package is changed, and it needs network access. Values arrive
+  through
   `GetUpdateSettings` on a worker and are saved back through
   `SetUpdateSettings`; the service writes `packages.json` through
   `aelum-config` (preserving unrelated keys) and reschedules the running

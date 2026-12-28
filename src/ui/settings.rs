@@ -99,7 +99,7 @@ pub fn build(ui: &Ui) -> (Page, adw::PreferencesPage) {
         .title(i18n::t("keyring.menu"))
         .subtitle(i18n::t("keyring.body"))
         .build();
-    keys_row.set_subtitle_lines(3);
+    keys_row.set_subtitle_lines(5);
     let repair = gtk::Button::builder()
         .label(i18n::t("action.repair"))
         .valign(gtk::Align::Center)

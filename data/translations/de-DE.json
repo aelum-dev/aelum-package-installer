@@ -163,7 +163,7 @@
   "mirrors.failed": "Die Spiegel konnten nicht aktualisiert werden.",
   "keyring.menu": "Signaturschlüssel reparieren",
   "keyring.title": "Signaturschlüssel reparieren?",
-  "keyring.body": "Jedes Paket, das dieses System installiert, wird gegen diese Schlüssel geprüft. Die Schlüssel werden aus den Schlüsseldateien neu aufgebaut, die sich bereits auf diesem Rechner befinden. Kein Paket wird hinzugefügt oder entfernt.",
+  "keyring.body": "Jedes Paket, das dieses System installiert, wird gegen diese Schlüssel geprüft. Die Schlüssel werden aus den auf diesem Rechner vorhandenen Schlüsseldateien neu aufgebaut, das Paket archlinux-keyring wird aktualisiert, damit neuere Signaturschlüssel verfügbar sind, und die Schlüssel anschließend neu geladen. Andere Pakete werden nicht aktualisiert; eine Netzwerkverbindung ist erforderlich.",
   "tabs.settings": "Einstellungen",
   "settings.updates": "Hintergrundaktualisierungen",
   "settings.updatesBody": "Während Sie angemeldet sind, im Hintergrund nach Paketaktualisierungen suchen.",

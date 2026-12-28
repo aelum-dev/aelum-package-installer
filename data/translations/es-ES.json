@@ -163,7 +163,7 @@
   "mirrors.failed": "No se pudieron actualizar los espejos.",
   "keyring.menu": "Reparar las claves de firma",
   "keyring.title": "¿Reparar las claves de firma?",
-  "keyring.body": "Cada paquete que este sistema instala se comprueba contra estas claves. Las claves se reconstruyen a partir de los archivos de claves que ya están en esta máquina. No se añade ni se quita ningún paquete.",
+  "keyring.body": "Cada paquete que instala este sistema se comprueba con estas claves. Se reconstruyen a partir de las claves de este equipo, se actualiza el paquete archlinux-keyring para incorporar claves de firma más recientes y se vuelven a cargar. Los demás paquetes no se actualizan; se necesita conexión de red.",
   "tabs.settings": "Configuración",
   "settings.updates": "Actualizaciones en segundo plano",
   "settings.updatesBody": "Buscar actualizaciones de paquetes en segundo plano mientras tenga la sesión iniciada.",

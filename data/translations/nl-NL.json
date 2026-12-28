@@ -163,7 +163,7 @@
   "mirrors.failed": "De spiegels konden niet worden bijgewerkt.",
   "keyring.menu": "Ondertekeningssleutels repareren",
   "keyring.title": "Ondertekeningssleutels repareren?",
-  "keyring.body": "Elk pakket dat dit systeem installeert wordt aan deze sleutels getoetst. De sleutels worden opnieuw opgebouwd uit de sleutelbestanden die al op deze machine staan. Er wordt geen pakket toegevoegd of verwijderd.",
+  "keyring.body": "Elk pakket dat dit systeem installeert, wordt tegen deze sleutels gecontroleerd. Ze worden opnieuw opgebouwd uit de sleutels op deze machine, het pakket archlinux-keyring wordt bijgewerkt voor nieuwere ondertekeningssleutels en daarna worden de sleutels opnieuw geladen. Andere pakketten worden niet bijgewerkt; netwerktoegang is vereist.",
   "tabs.settings": "Instellingen",
   "settings.updates": "Achtergrondupdates",
   "settings.updatesBody": "Controleer op de achtergrond op pakketupdates terwijl u bent aangemeld.",

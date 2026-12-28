@@ -25,8 +25,10 @@ Seven pages over one in-memory model of pacman's on-disk state:
   runs. Pressing Refresh always checks. The tab carries a badge when updates are
   waiting.
 - **Settings** — the background update checker's schedule (automatic checks,
-  interval in hours, local 24-hour check time) and the signing-key repair. The
-  schedule is stored by the `aelum-packages` service in
+  interval in hours, local 24-hour check time) and the signing-key repair,
+  which rebuilds the keyring and updates `archlinux-keyring` from the mirrors
+  so a system that has gone months without updates can verify new packages.
+  The schedule is stored by the `aelum-packages` service in
   `~/.config/aelum/packages.json` and takes effect immediately.
 
 Opening a `.pkg.tar.zst` shows what it is and offers Install or Extract through

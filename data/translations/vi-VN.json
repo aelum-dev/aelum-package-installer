@@ -163,7 +163,7 @@
   "mirrors.failed": "Không thể cập nhật các máy chủ gương.",
   "keyring.menu": "Sửa các khóa ký",
   "keyring.title": "Sửa các khóa ký?",
-  "keyring.body": "Mọi gói mà hệ thống này cài đặt đều được kiểm tra dựa trên các khóa này. Các khóa được dựng lại từ các tệp khóa đã có trên máy này. Không có gói nào được thêm hay gỡ bỏ.",
+  "keyring.body": "Mọi gói mà hệ thống này cài đặt đều được xác minh bằng các khóa này. Các khóa được dựng lại từ các tệp khóa trên máy này, gói archlinux-keyring được cập nhật để có khóa ký mới hơn, rồi các khóa được tải lại. Các gói khác không được cập nhật; cần kết nối mạng.",
   "tabs.settings": "Cài đặt",
   "settings.updates": "Cập nhật chạy nền",
   "settings.updatesBody": "Kiểm tra cập nhật gói trong nền khi bạn đã đăng nhập.",

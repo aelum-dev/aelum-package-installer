@@ -163,7 +163,7 @@
   "mirrors.failed": "Kunde inte uppdatera speglarna.",
   "keyring.menu": "Reparera signeringsnycklarna",
   "keyring.title": "Reparera signeringsnycklarna?",
-  "keyring.body": "Varje paket det här systemet installeras kontrolleras mot dessa nycklar. Nycklarna byggs upp igen från nyckelfilerna som redan finns på den här maskinen. Inga paket läggs till eller tas bort.",
+  "keyring.body": "Varje paket som systemet installerar kontrolleras mot dessa nycklar. Nycklarna byggs om från nycklarna på den här datorn, paketet archlinux-keyring uppdateras för att hämta nyare signeringsnycklar och sedan läses nycklarna in igen. Andra paket uppdateras inte; nätverksanslutning krävs.",
   "tabs.settings": "Inställningar",
   "settings.updates": "Bakgrundsuppdateringar",
   "settings.updatesBody": "Sök efter paketuppdateringar i bakgrunden medan du är inloggad.",

@@ -163,7 +163,7 @@
   "mirrors.failed": "Impossibile aggiornare i mirror.",
   "keyring.menu": "Ripara le chiavi di firma",
   "keyring.title": "Riparare le chiavi di firma?",
-  "keyring.body": "Ogni pacchetto installato da questo sistema viene controllato rispetto a queste chiavi. Le chiavi vengono ricostruite dai file di chiave già presenti su questa macchina. Nessun pacchetto viene aggiunto o rimosso.",
+  "keyring.body": "Ogni pacchetto installato da questo sistema viene verificato con queste chiavi. Vengono ricostruite dai file delle chiavi presenti su questa macchina, il pacchetto archlinux-keyring viene aggiornato per ottenere chiavi di firma più recenti e poi le chiavi vengono ricaricate. Gli altri pacchetti non vengono aggiornati; è necessaria una connessione di rete.",
   "tabs.settings": "Impostazioni",
   "settings.updates": "Aggiornamenti in background",
   "settings.updatesBody": "Controlla gli aggiornamenti dei pacchetti in background mentre sei connesso.",

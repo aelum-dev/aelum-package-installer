@@ -163,7 +163,7 @@
   "mirrors.failed": "No s'han pogut actualitzar els miralls.",
   "keyring.menu": "Repara les claus de signatura",
   "keyring.title": "Voleu reparar les claus de signatura?",
-  "keyring.body": "Cada paquet que aquest sistema instal·la es comprova amb aquestes claus. Les claus es reconstrueixen a partir dels fitxers de claus que ja són en aquesta màquina. No s'afegeix ni se suprimeix cap paquet.",
+  "keyring.body": "Cada paquet que instal·la aquest sistema es comprova amb aquestes claus. Es reconstrueixen a partir dels fitxers de claus d’aquest equip, s’actualitza el paquet archlinux-keyring per incorporar claus de signatura més recents i després es tornen a carregar. Els altres paquets no s’actualitzen; cal connexió de xarxa.",
   "tabs.settings": "Configuració",
   "settings.updates": "Actualitzacions en segon pla",
   "settings.updatesBody": "Comprova les actualitzacions de paquets en segon pla mentre teniu la sessió iniciada.",

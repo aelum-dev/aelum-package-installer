@@ -163,7 +163,7 @@
   "mirrors.failed": "Gagal memperbarui mirror.",
   "keyring.menu": "Perbaiki kunci penandatanganan",
   "keyring.title": "Perbaiki kunci penandatanganan?",
-  "keyring.body": "Setiap paket yang dipasang sistem ini diperiksa terhadap kunci-kunci ini. Kunci-kunci itu disusun ulang dari berkas kunci yang sudah ada di mesin ini. Tidak ada paket yang ditambahkan atau dihapus.",
+  "keyring.body": "Setiap paket yang dipasang sistem ini diperiksa dengan kunci-kunci ini. Kunci dibangun ulang dari file kunci di mesin ini, paket archlinux-keyring diperbarui untuk mendapatkan kunci tanda tangan yang lebih baru, lalu kunci dimuat ulang. Paket lain tidak diperbarui; diperlukan koneksi jaringan.",
   "tabs.settings": "Pengaturan",
   "settings.updates": "Pembaruan latar belakang",
   "settings.updatesBody": "Periksa pembaruan paket di latar belakang saat Anda masuk.",

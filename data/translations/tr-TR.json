@@ -163,7 +163,7 @@
   "mirrors.failed": "Aynalar güncellenemedi.",
   "keyring.menu": "İmzalama anahtarlarını onar",
   "keyring.title": "İmzalama anahtarları onarılsın mı?",
-  "keyring.body": "Bu sistemin kurduğu her paket bu anahtarlara karşı denetlenir. Anahtarlar, bu makinede zaten bulunan anahtar dosyalarından yeniden kurulur. Hiçbir paket eklenmez veya kaldırılmaz.",
+  "keyring.body": "Bu sistemin kurduğu her paket bu anahtarlarla doğrulanır. Anahtarlar bu makinedeki anahtar dosyalarından yeniden oluşturulur, daha yeni imzalama anahtarları için archlinux-keyring paketi güncellenir ve ardından anahtarlar yeniden yüklenir. Diğer paketler güncellenmez; ağ bağlantısı gerekir.",
   "tabs.settings": "Ayarlar",
   "settings.updates": "Arka plan güncellemeleri",
   "settings.updatesBody": "Oturum açıkken arka planda paket güncellemelerini denetle.",

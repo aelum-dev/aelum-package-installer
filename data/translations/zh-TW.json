@@ -163,7 +163,7 @@
   "mirrors.failed": "無法更新鏡像源。",
   "keyring.menu": "修復簽章金鑰",
   "keyring.title": "要修復簽章金鑰嗎？",
-  "keyring.body": "此系統安裝的每個軟體包都會依據這些金鑰驗證。金鑰會由這台電腦上既有的金鑰檔案重建。不會新增或移除任何軟體包。",
+  "keyring.body": "此系統安裝的每個套件都會使用這些金鑰進行驗證。將從本機上的金鑰檔案重建金鑰，更新 archlinux-keyring 套件以取得更新的簽章金鑰，然後重新載入金鑰。其他套件不會更新；需要網路連線。",
   "tabs.settings": "設定",
   "settings.updates": "背景更新",
   "settings.updatesBody": "登入時在背景檢查套件更新。",

@@ -163,7 +163,7 @@
   "mirrors.failed": "Não foi possível atualizar os espelhos.",
   "keyring.menu": "Reparar as chaves de assinatura",
   "keyring.title": "Reparar as chaves de assinatura?",
-  "keyring.body": "Cada pacote que este sistema instala é verificado com estas chaves. As chaves são reconstruídas a partir dos arquivos de chave que já estão nesta máquina. Nenhum pacote é adicionado nem removido.",
+  "keyring.body": "Todo pacote instalado por este sistema é verificado com estas chaves. Elas são reconstruídas a partir das chaves já presentes nesta máquina, o pacote archlinux-keyring é atualizado para trazer chaves de assinatura mais novas e as chaves são recarregadas. Os outros pacotes não são atualizados; é necessária conexão de rede.",
   "tabs.settings": "Configurações",
   "settings.updates": "Atualizações em segundo plano",
   "settings.updatesBody": "Verificar atualizações de pacotes em segundo plano enquanto você estiver conectado.",

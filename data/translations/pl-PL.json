@@ -163,7 +163,7 @@
   "mirrors.failed": "Nie udało się zaktualizować luster.",
   "keyring.menu": "Napraw klucze podpisu",
   "keyring.title": "Naprawić klucze podpisu?",
-  "keyring.body": "Każdy pakiet instalowany przez ten system jest sprawdzany wobec tych kluczy. Klucze są odtwarzane z plików kluczy, które już są na tej maszynie. Żaden pakiet nie jest dodawany ani usuwany.",
+  "keyring.body": "Każdy pakiet instalowany przez ten system jest sprawdzany za pomocą tych kluczy. Klucze są odbudowywane z plików na tym komputerze, pakiet archlinux-keyring jest aktualizowany, aby dostarczyć nowsze klucze podpisu, a następnie klucze są ponownie wczytywane. Inne pakiety nie są aktualizowane; wymagane jest połączenie sieciowe.",
   "tabs.settings": "Ustawienia",
   "settings.updates": "Aktualizacje w tle",
   "settings.updatesBody": "Sprawdzaj aktualizacje pakietów w tle, gdy jesteś zalogowany.",

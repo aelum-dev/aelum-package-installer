@@ -163,7 +163,7 @@
   "mirrors.failed": "Ne eblis ĝisdatigi la spegulojn.",
   "keyring.menu": "Ripari subskribajn ŝlosilojn",
   "keyring.title": "Ĉu ripari la subskribajn ŝlosilojn?",
-  "keyring.body": "Ĉiu pakaĵo, kiun ĉi tiu sistemo instalas, estas kontrolata kontraŭ tiuj ŝlosiloj. La ŝlosiloj estas rekonstruataj el la ŝlosildosieroj jam sur tiu maŝino. Neniu pakaĵo estas aldonata aŭ forigata.",
+  "keyring.body": "Ĉiu pakaĵo, kiun ĉi tiu sistemo instalas, estas kontrolata kontraŭ ĉi tiuj ŝlosiloj. Ili estas rekonstruataj el la ŝlosiloj sur ĉi tiu maŝino, la pakaĵo archlinux-keyring estas ĝisdatigata por alporti pli novajn subskribajn ŝlosilojn, kaj poste la ŝlosiloj estas reŝargataj. Aliaj pakaĵoj ne estas ĝisdatigataj; reta aliro estas bezonata.",
   "tabs.settings": "Agordoj",
   "settings.updates": "Fonaj ĝisdatigoj",
   "settings.updatesBody": "Kontroli pakaĵajn ĝisdatigojn en fono dum vi estas ensalutinta.",

@@ -163,7 +163,7 @@
   "mirrors.failed": "Could not update the mirrors.",
   "keyring.menu": "Repair signing keys",
   "keyring.title": "Repair the signing keys?",
-  "keyring.body": "Every package this system installs is checked against these keys. The keys are rebuilt from the key files already on this machine. No package is added or removed.",
+  "keyring.body": "Every package this system installs is checked against these keys. This rebuilds them from the keys on this machine, updates the archlinux-keyring package so newer signing keys are available, and reloads them. Other packages are not updated; network access is required.",
   "tabs.settings": "Settings",
   "settings.updates": "Background updates",
   "settings.updatesBody": "Check for package updates in the background while you are signed in.",

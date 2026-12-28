@@ -163,7 +163,7 @@
   "mirrors.failed": "Impossible de mettre à jour les miroirs.",
   "keyring.menu": "Réparer les clés de signature",
   "keyring.title": "Réparer les clés de signature ?",
-  "keyring.body": "Chaque paquet installé par ce système est vérifié contre ces clés. Les clés sont reconstruites à partir des fichiers de clés déjà présents sur cette machine. Aucun paquet n'est ajouté ni supprimé.",
+  "keyring.body": "Chaque paquet installé par ce système est vérifié par rapport à ces clés. Elles sont reconstruites à partir des fichiers de clés présents sur cette machine, le paquet archlinux-keyring est mis à jour pour apporter les nouvelles clés de signature, puis les clés sont rechargées. Les autres paquets ne sont pas mis à jour ; une connexion réseau est requise.",
   "tabs.settings": "Paramètres",
   "settings.updates": "Mises à jour en arrière-plan",
   "settings.updatesBody": "Rechercher les mises à jour de paquets en arrière-plan pendant votre session.",

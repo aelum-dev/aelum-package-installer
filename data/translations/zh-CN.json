@@ -163,7 +163,7 @@
   "mirrors.failed": "无法更新镜像源。",
   "keyring.menu": "修复签名密钥",
   "keyring.title": "要修复签名密钥吗？",
-  "keyring.body": "此系统安装的每个软件包都会根据这些密钥进行校验。密钥将由这台计算机上已有的密钥文件重新生成。不会添加或移除任何软件包。",
+  "keyring.body": "此系统安装的每个软件包都会使用这些密钥进行验证。将从本机上的密钥文件重建密钥，更新 archlinux-keyring 软件包以获取更新的签名密钥，然后重新加载密钥。其他软件包不会更新；需要网络连接。",
   "tabs.settings": "设置",
   "settings.updates": "后台更新",
   "settings.updatesBody": "登录时在后台检查软件包更新。",

@@ -418,9 +418,10 @@ impl Ui {
     /// not been updated in months they can be too old for what the mirrors
     /// sign now — or that directory can have been left unreadable by a
     /// transaction that died. Both end as "invalid or corrupted package (PGP
-    /// signature)", and neither is a package problem, so the act is offered
-    /// on Settings. It asks first: the run is root's, and `--init` generates a
-    /// signing key when the keyring holds none.
+    /// signature)". The repair rebuilds the keys from the files already on the
+    /// machine, updates `archlinux-keyring` from the mirrors to bring in newer
+    /// signing keys, and reloads them; no other package is updated. It asks
+    /// first: the run is root's and needs network access.
     pub fn fix_keyring(&self) {
         let ui = self.clone();
         super::dialog::confirm(
