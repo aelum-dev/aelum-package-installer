@@ -385,6 +385,12 @@ the same service transaction path, so the build streams into one log dialog.
 
 ## UI rules the app holds to
 
+- **The manager can open straight on a page.** `--open PAGE` (parsed in
+  `main.rs`, plus the `--updates` alias) switches an already-running window
+  through `Ui::show_page` or builds the window on that page; the tray Updater
+  icon opens `aelum-package-installer --open updates`. Because the app handles
+  both files and command lines, the command-line handler also forwards file
+  arguments to the same open/popup flow.
 - **Tab order Installed · Browse · Aelum · AUR · Firmware · Updates.** Aelum
   lists the `[aelum]` repo's packages that are not installed yet — the
   distribution channel as a page; installing one moves it to Installed.

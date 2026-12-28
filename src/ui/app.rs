@@ -40,6 +40,9 @@ pub struct Ui {
     /// The application handle, kept so the popup flow can hold the process
     /// alive while its parentless dialogs are up ([`Ui::present_dialog`]).
     pub app: Rc<RefCell<Option<adw::Application>>>,
+    /// The six-page ViewStack; kept so an external `--open updates` can
+    /// switch an already-open window to the page without rebuilding it.
+    pub view_stack: Rc<RefCell<Option<adw::ViewStack>>>,
     pub model: Rc<RefCell<Option<Rc<Model>>>>,
     pub running: Rc<Cell<bool>>,
     pub installed: Rc<RefCell<Option<super::installed::Page>>>,
@@ -113,6 +116,7 @@ impl Ui {
             overlay: Rc::new(RefCell::new(None)),
             window: Rc::new(RefCell::new(None)),
             app: Rc::new(RefCell::new(None)),
+            view_stack: Rc::new(RefCell::new(None)),
             model: Rc::new(RefCell::new(None)),
             running: Rc::new(Cell::new(false)),
             installed: Rc::new(RefCell::new(None)),
@@ -138,6 +142,15 @@ impl Ui {
             load_seq: Rc::new(Cell::new(0)),
             startup_check: Rc::new(Cell::new(false)),
             last_check: Rc::new(RefCell::new(None)),
+        }
+    }
+
+    /// Switch the open manager window to one page by id (e.g. `updates`).
+    pub fn show_page(&self, page: &str) {
+        if let Some(stack) = self.view_stack.borrow().as_ref()
+            && stack.visible_child_name().as_deref() != Some(page)
+        {
+            stack.set_visible_child_name(page);
         }
     }
 
@@ -205,6 +218,7 @@ impl Ui {
     pub fn forget_window(&self) {
         *self.window.borrow_mut() = None;
         *self.overlay.borrow_mut() = None;
+        *self.view_stack.borrow_mut() = None;
         *self.installed.borrow_mut() = None;
         *self.updates.borrow_mut() = None;
         *self.browse.borrow_mut() = None;

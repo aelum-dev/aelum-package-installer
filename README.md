@@ -27,7 +27,9 @@ Six pages over one in-memory model of pacman's on-disk state:
 
 Opening a `.pkg.tar.zst` shows what it is and offers Install or Extract through
 the same flow — the Extract lands the contents in a folder named after the
-package, beside the file. This crate is the GTK frontend only: the package
+package, beside the file. Launching with `--open updates` (or `--updates`)
+opens the manager on the Updates page; the package service's tray icon uses
+that when clicked. This crate is the GTK frontend only: the package
 state comes from the `aelum-packages` session service (`dev.aelum.Packages`
 over D-Bus), and every privileged operation — install, remove, refresh,
 upgrade, local files, mirror rewrite, firmware write, keyring repair — runs

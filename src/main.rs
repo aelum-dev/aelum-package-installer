@@ -37,17 +37,91 @@ mod vercmp;
 
 use std::rc::Rc;
 
-use gtk::gio::prelude::ActionMapExtManual as _;
+use ui::Ui;
+
+use gtk::gio::prelude::{ActionMapExtManual as _, ApplicationCommandLineExt as _};
 use gtk::prelude::*;
 use libadwaita as adw;
 
 pub(crate) const APP_ID: &str = "aelum.packageinstaller.Packages";
 
+/// Arguments that reach a fresh or already-running instance.
+#[derive(Debug, Default, PartialEq, Eq)]
+struct CommandArgs {
+    /// Page id to open (`--open updates`, `--open=updates`, `--updates`).
+    page: Option<String>,
+    /// Files handed to the app (the custom MIME type's open flow).
+    files: Vec<String>,
+}
+
+/// Parse the command line: `--open PAGE` (or `--updates` alias) selects a
+/// page; every other non-option argument is a file to open.
+fn parse_command_args(args: &[String]) -> CommandArgs {
+    let mut parsed = CommandArgs::default();
+    let mut options = true;
+    let mut iter = args.iter().skip(1);
+    while let Some(arg) = iter.next() {
+        if options {
+            match arg.as_str() {
+                "--" => {
+                    options = false;
+                    continue;
+                }
+                "--updates" => {
+                    parsed.page = Some("updates".to_owned());
+                    continue;
+                }
+                "--open" => {
+                    if let Some(page) = iter.next() {
+                        let page = page.trim().to_ascii_lowercase();
+                        if !page.is_empty() {
+                            parsed.page = Some(page);
+                        }
+                    }
+                    continue;
+                }
+                _ => {}
+            }
+            if let Some(page) = arg.strip_prefix("--open=") {
+                let page = page.trim().to_ascii_lowercase();
+                if !page.is_empty() {
+                    parsed.page = Some(page);
+                }
+                continue;
+            }
+            if arg.starts_with('-') {
+                continue;
+            }
+        }
+        parsed.files.push(arg.clone());
+    }
+    parsed
+}
+
+/// Present the manager, or forward a page change to the open one.
+fn show_manager(app: &adw::Application, ui: &Ui, page: Option<&str>) {
+    if let Some(window) = ui.window.borrow().as_ref() {
+        window.present();
+        if let Some(page) = page {
+            ui.show_page(page);
+        }
+        return;
+    }
+    ui::window::build(app, ui, page);
+    // Arming the startup check while the first model load is on its way
+    // is what lets that read decide whether a check is owed at all.
+    ui.load_model();
+    ui.auto_check();
+}
+
 fn main() -> gtk::glib::ExitCode {
     // Locale + catalogs, before any string is built.
     i18n::init();
 
-    let app = adw::Application::new(Some(APP_ID), gtk::gio::ApplicationFlags::HANDLES_OPEN);
+    let app = adw::Application::new(
+        Some(APP_ID),
+        gtk::gio::ApplicationFlags::HANDLES_OPEN | gtk::gio::ApplicationFlags::HANDLES_COMMAND_LINE,
+    );
     let ui = Rc::new(ui::Ui::new());
     // The popup flow keeps the application handle: its dialogs are windows
     // the application does not know about, and it holds the process up
@@ -92,15 +166,44 @@ fn main() -> gtk::glib::ExitCode {
     app.connect_activate({
         let ui = Rc::clone(&ui);
         move |app| {
-            if let Some(window) = ui.window.borrow().as_ref() {
-                window.present();
-                return;
+            show_manager(app, &ui, None);
+        }
+    });
+
+    // A second launch (the tray icon's Open / the desktop entry) reaches the
+    // running instance here: `--open updates` switches its page instead of
+    // leaving the new process with a window that is not shown.
+    app.connect_command_line({
+        let ui = Rc::clone(&ui);
+        move |app, cmdline| {
+            let args: Vec<String> = cmdline
+                .arguments()
+                .iter()
+                .map(|arg| arg.to_string_lossy().into_owned())
+                .collect();
+            let parsed = parse_command_args(&args);
+            let files: Vec<gtk::gio::File> = parsed
+                .files
+                .iter()
+                .map(|arg| cmdline.create_file_for_arg(arg))
+                .collect();
+            if parsed.page.is_some() || files.is_empty() {
+                show_manager(app, &ui, parsed.page.as_deref());
+                if !files.is_empty() {
+                    ui.open_files(&files);
+                }
+            } else {
+                // File-manager double-click with no page request: keep the
+                // popup flow when no manager window is open.
+                match ui.window.borrow().clone() {
+                    Some(window) => {
+                        window.present();
+                        ui.open_files(&files);
+                    }
+                    None => ui.open_files_popup(files),
+                }
             }
-            ui::window::build(app, &ui);
-            // Arming the startup check while the first model load is on its way
-            // is what lets that read decide whether a check is owed at all.
-            ui.load_model();
-            ui.auto_check();
+            gtk::glib::ExitCode::SUCCESS
         }
     });
 
@@ -122,4 +225,49 @@ fn main() -> gtk::glib::ExitCode {
     });
 
     app.run()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::parse_command_args;
+
+    fn args(words: &[&str]) -> Vec<String> {
+        words.iter().map(|word| (*word).to_owned()).collect()
+    }
+
+    #[test]
+    fn open_page_parses_update_page_spellings() {
+        assert_eq!(
+            parse_command_args(&args(&["aelum-package-installer", "--open", "Updates"])).page,
+            Some("updates".to_owned())
+        );
+        assert_eq!(
+            parse_command_args(&args(&["aelum-package-installer", "--open=updates"])).page,
+            Some("updates".to_owned())
+        );
+        assert_eq!(
+            parse_command_args(&args(&["aelum-package-installer", "--updates"])).page,
+            Some("updates".to_owned())
+        );
+        assert_eq!(
+            parse_command_args(&args(&["aelum-package-installer"])).page,
+            None
+        );
+    }
+
+    #[test]
+    fn file_arguments_survive_page_flags() {
+        let parsed = parse_command_args(&args(&[
+            "aelum-package-installer",
+            "--open",
+            "updates",
+            "/tmp/foo.pkg.tar.zst",
+        ]));
+        assert_eq!(parsed.page.as_deref(), Some("updates"));
+        assert_eq!(parsed.files, ["/tmp/foo.pkg.tar.zst"]);
+        assert_eq!(
+            parse_command_args(&args(&["aelum-package-installer", "/tmp/a.pkg.tar.zst"])).files,
+            ["/tmp/a.pkg.tar.zst"]
+        );
+    }
 }

@@ -85,7 +85,7 @@ fn add_window_css(window: &adw::ApplicationWindow) {
     );
 }
 
-pub fn build(app: &adw::Application, ui: &Ui) {
+pub fn build(app: &adw::Application, ui: &Ui, initial_page: Option<&str>) {
     let stack = adw::ViewStack::new();
     let overlay = adw::ToastOverlay::new();
     *ui.overlay.borrow_mut() = Some(overlay.clone());
@@ -263,6 +263,7 @@ pub fn build(app: &adw::Application, ui: &Ui) {
     window.set_content(Some(&overlay));
 
     *ui.window.borrow_mut() = Some(window.clone().upcast());
+    *ui.view_stack.borrow_mut() = Some(stack.clone());
     *ui.installed.borrow_mut() = Some(installed_page);
     *ui.updates.borrow_mut() = Some(updates_page);
     *ui.browse.borrow_mut() = Some(browse_page);
@@ -278,6 +279,9 @@ pub fn build(app: &adw::Application, ui: &Ui) {
         window.connect_destroy(move |_| ui.forget_window());
     }
     dnd::attach(&window, &drop_hint, ui);
+    if let Some(page) = initial_page {
+        stack.set_visible_child_name(page);
+    }
     // RTL after the whole tree exists: every control must be covered.
     apply_rtl(&window);
     window.present();
