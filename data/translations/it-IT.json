@@ -163,5 +163,17 @@
   "mirrors.failed": "Impossibile aggiornare i mirror.",
   "keyring.menu": "Ripara le chiavi di firma",
   "keyring.title": "Riparare le chiavi di firma?",
-  "keyring.body": "Ogni pacchetto installato da questo sistema viene controllato rispetto a queste chiavi. Le chiavi vengono ricostruite dai file di chiave già presenti su questa macchina. Nessun pacchetto viene aggiunto o rimosso."
+  "keyring.body": "Ogni pacchetto installato da questo sistema viene controllato rispetto a queste chiavi. Le chiavi vengono ricostruite dai file di chiave già presenti su questa macchina. Nessun pacchetto viene aggiunto o rimosso.",
+  "tabs.settings": "Impostazioni",
+  "settings.updates": "Aggiornamenti in background",
+  "settings.updatesBody": "Controlla gli aggiornamenti dei pacchetti in background mentre sei connesso.",
+  "settings.enabled": "Controlla automaticamente gli aggiornamenti",
+  "settings.enabledBody": "Esegui il controllo degli aggiornamenti secondo la pianificazione seguente.",
+  "settings.interval": "Intervallo di controllo",
+  "settings.intervalBody": "Ore tra i controlli in background.",
+  "settings.time": "Ora del controllo",
+  "settings.timeBody": "Ora locale del controllo (formato 24 ore).",
+  "settings.keys": "Chiavi di firma",
+  "toast.settingsLoad": "Impossibile leggere le impostazioni degli aggiornamenti: {error}",
+  "toast.settingsSave": "Impossibile salvare le impostazioni degli aggiornamenti: {error}"
 }

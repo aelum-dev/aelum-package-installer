@@ -163,5 +163,17 @@
   "mirrors.failed": "No se pudieron actualizar los espejos.",
   "keyring.menu": "Reparar las claves de firma",
   "keyring.title": "¿Reparar las claves de firma?",
-  "keyring.body": "Cada paquete que este sistema instala se comprueba contra estas claves. Las claves se reconstruyen a partir de los archivos de claves que ya están en esta máquina. No se añade ni se quita ningún paquete."
+  "keyring.body": "Cada paquete que este sistema instala se comprueba contra estas claves. Las claves se reconstruyen a partir de los archivos de claves que ya están en esta máquina. No se añade ni se quita ningún paquete.",
+  "tabs.settings": "Configuración",
+  "settings.updates": "Actualizaciones en segundo plano",
+  "settings.updatesBody": "Buscar actualizaciones de paquetes en segundo plano mientras tenga la sesión iniciada.",
+  "settings.enabled": "Buscar actualizaciones automáticamente",
+  "settings.enabledBody": "Ejecutar la comprobación de actualizaciones según la programación siguiente.",
+  "settings.interval": "Intervalo de comprobación",
+  "settings.intervalBody": "Horas entre las comprobaciones en segundo plano.",
+  "settings.time": "Hora de comprobación",
+  "settings.timeBody": "Hora local de la comprobación (formato de 24 horas).",
+  "settings.keys": "Claves de firma",
+  "toast.settingsLoad": "No se pudo leer la configuración de actualizaciones: {error}",
+  "toast.settingsSave": "No se pudo guardar la configuración de actualizaciones: {error}"
 }

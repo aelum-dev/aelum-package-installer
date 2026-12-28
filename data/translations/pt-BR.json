@@ -163,5 +163,17 @@
   "mirrors.failed": "Não foi possível atualizar os espelhos.",
   "keyring.menu": "Reparar as chaves de assinatura",
   "keyring.title": "Reparar as chaves de assinatura?",
-  "keyring.body": "Cada pacote que este sistema instala é verificado com estas chaves. As chaves são reconstruídas a partir dos arquivos de chave que já estão nesta máquina. Nenhum pacote é adicionado nem removido."
+  "keyring.body": "Cada pacote que este sistema instala é verificado com estas chaves. As chaves são reconstruídas a partir dos arquivos de chave que já estão nesta máquina. Nenhum pacote é adicionado nem removido.",
+  "tabs.settings": "Configurações",
+  "settings.updates": "Atualizações em segundo plano",
+  "settings.updatesBody": "Verificar atualizações de pacotes em segundo plano enquanto você estiver conectado.",
+  "settings.enabled": "Verificar atualizações automaticamente",
+  "settings.enabledBody": "Executar a verificação de atualizações conforme o agendamento abaixo.",
+  "settings.interval": "Intervalo de verificação",
+  "settings.intervalBody": "Horas entre as verificações em segundo plano.",
+  "settings.time": "Horário da verificação",
+  "settings.timeBody": "Hora local da verificação (formato de 24 horas).",
+  "settings.keys": "Chaves de assinatura",
+  "toast.settingsLoad": "Não foi possível ler as configurações de atualização: {error}",
+  "toast.settingsSave": "Não foi possível salvar as configurações de atualização: {error}"
 }

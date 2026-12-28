@@ -163,5 +163,17 @@
   "mirrors.failed": "ミラーを更新できませんでした。",
   "keyring.menu": "署名鍵を修復",
   "keyring.title": "署名鍵を修復しますか？",
-  "keyring.body": "このシステムがインストールするすべてのパッケージは、これらの鍵で検証されます。鍵は、このマシンに既にある鍵ファイルから再構築されます。パッケージの追加や削除はありません。"
+  "keyring.body": "このシステムがインストールするすべてのパッケージは、これらの鍵で検証されます。鍵は、このマシンに既にある鍵ファイルから再構築されます。パッケージの追加や削除はありません。",
+  "tabs.settings": "設定",
+  "settings.updates": "バックグラウンド更新",
+  "settings.updatesBody": "サインイン中にバックグラウンドでパッケージの更新を確認します。",
+  "settings.enabled": "自動的に更新を確認する",
+  "settings.enabledBody": "以下のスケジュールで更新チェックを実行します。",
+  "settings.interval": "確認間隔",
+  "settings.intervalBody": "バックグラウンド確認の間隔（時間）。",
+  "settings.time": "確認時刻",
+  "settings.timeBody": "確認を実行するローカル時刻（24時間形式）。",
+  "settings.keys": "署名鍵",
+  "toast.settingsLoad": "更新設定を読み込めませんでした: {error}",
+  "toast.settingsSave": "更新設定を保存できませんでした: {error}"
 }

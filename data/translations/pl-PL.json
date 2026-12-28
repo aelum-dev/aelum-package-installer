@@ -163,5 +163,17 @@
   "mirrors.failed": "Nie udało się zaktualizować luster.",
   "keyring.menu": "Napraw klucze podpisu",
   "keyring.title": "Naprawić klucze podpisu?",
-  "keyring.body": "Każdy pakiet instalowany przez ten system jest sprawdzany wobec tych kluczy. Klucze są odtwarzane z plików kluczy, które już są na tej maszynie. Żaden pakiet nie jest dodawany ani usuwany."
+  "keyring.body": "Każdy pakiet instalowany przez ten system jest sprawdzany wobec tych kluczy. Klucze są odtwarzane z plików kluczy, które już są na tej maszynie. Żaden pakiet nie jest dodawany ani usuwany.",
+  "tabs.settings": "Ustawienia",
+  "settings.updates": "Aktualizacje w tle",
+  "settings.updatesBody": "Sprawdzaj aktualizacje pakietów w tle, gdy jesteś zalogowany.",
+  "settings.enabled": "Sprawdzaj aktualizacje automatycznie",
+  "settings.enabledBody": "Uruchamiaj sprawdzanie aktualizacji zgodnie z poniższym harmonogramem.",
+  "settings.interval": "Interwał sprawdzania",
+  "settings.intervalBody": "Liczba godzin między sprawdzeniami w tle.",
+  "settings.time": "Czas sprawdzania",
+  "settings.timeBody": "Lokalna godzina sprawdzania (format 24-godzinny).",
+  "settings.keys": "Klucze podpisu",
+  "toast.settingsLoad": "Nie udało się odczytać ustawień aktualizacji: {error}",
+  "toast.settingsSave": "Nie udało się zapisać ustawień aktualizacji: {error}"
 }

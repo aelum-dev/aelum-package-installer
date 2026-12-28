@@ -163,5 +163,17 @@
   "mirrors.failed": "Could not update the mirrors.",
   "keyring.menu": "Repair signing keys",
   "keyring.title": "Repair the signing keys?",
-  "keyring.body": "Every package this system installs is checked against these keys. The keys are rebuilt from the key files already on this machine. No package is added or removed."
+  "keyring.body": "Every package this system installs is checked against these keys. The keys are rebuilt from the key files already on this machine. No package is added or removed.",
+  "tabs.settings": "Settings",
+  "settings.updates": "Background updates",
+  "settings.updatesBody": "Check for package updates in the background while you are signed in.",
+  "settings.enabled": "Check for updates automatically",
+  "settings.enabledBody": "Run the update check on the schedule below.",
+  "settings.interval": "Check interval",
+  "settings.intervalBody": "Hours between background checks.",
+  "settings.time": "Check time",
+  "settings.timeBody": "Local time of day for the check (24-hour).",
+  "settings.keys": "Signing keys",
+  "toast.settingsLoad": "Could not read the update settings: {error}",
+  "toast.settingsSave": "Could not save the update settings: {error}"
 }

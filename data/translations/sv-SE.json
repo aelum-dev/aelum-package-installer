@@ -163,5 +163,17 @@
   "mirrors.failed": "Kunde inte uppdatera speglarna.",
   "keyring.menu": "Reparera signeringsnycklarna",
   "keyring.title": "Reparera signeringsnycklarna?",
-  "keyring.body": "Varje paket det här systemet installeras kontrolleras mot dessa nycklar. Nycklarna byggs upp igen från nyckelfilerna som redan finns på den här maskinen. Inga paket läggs till eller tas bort."
+  "keyring.body": "Varje paket det här systemet installeras kontrolleras mot dessa nycklar. Nycklarna byggs upp igen från nyckelfilerna som redan finns på den här maskinen. Inga paket läggs till eller tas bort.",
+  "tabs.settings": "Inställningar",
+  "settings.updates": "Bakgrundsuppdateringar",
+  "settings.updatesBody": "Sök efter paketuppdateringar i bakgrunden medan du är inloggad.",
+  "settings.enabled": "Sök automatiskt efter uppdateringar",
+  "settings.enabledBody": "Kör uppdateringskontrollen enligt schemat nedan.",
+  "settings.interval": "Kontrollintervall",
+  "settings.intervalBody": "Timmar mellan bakgrundskontroller.",
+  "settings.time": "Kontrolltid",
+  "settings.timeBody": "Lokal tid på dygnet för kontrollen (24-timmarsformat).",
+  "settings.keys": "Signeringsnycklar",
+  "toast.settingsLoad": "Kunde inte läsa uppdateringsinställningarna: {error}",
+  "toast.settingsSave": "Kunde inte spara uppdateringsinställningarna: {error}"
 }

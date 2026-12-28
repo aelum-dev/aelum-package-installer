@@ -163,5 +163,17 @@
   "mirrors.failed": "Nem sikerült frissíteni a tükröket.",
   "keyring.menu": "Az aláíró kulcsok javítása",
   "keyring.title": "Javítja az aláíró kulcsokat?",
-  "keyring.body": "A rendszer által telepített minden csomag e kulcsok ellenőrzésén esik át. A kulcsok a gépen már megtalálható kulcsfájlokból épülnek újra. Egy csomag sem kerül hozzáadásra vagy eltávolításra."
+  "keyring.body": "A rendszer által telepített minden csomag e kulcsok ellenőrzésén esik át. A kulcsok a gépen már megtalálható kulcsfájlokból épülnek újra. Egy csomag sem kerül hozzáadásra vagy eltávolításra.",
+  "tabs.settings": "Beállítások",
+  "settings.updates": "Háttérfrissítések",
+  "settings.updatesBody": "Csomagfrissítések keresése a háttérben, amíg be van jelentkezve.",
+  "settings.enabled": "Frissítések keresése automatikusan",
+  "settings.enabledBody": "A frissítésellenőrzés futtatása az alábbi ütemezés szerint.",
+  "settings.interval": "Ellenőrzési időköz",
+  "settings.intervalBody": "Óra a háttérellenőrzések között.",
+  "settings.time": "Ellenőrzés időpontja",
+  "settings.timeBody": "Helyi idő a nap folyamán az ellenőrzéshez (24 órás formátum).",
+  "settings.keys": "Aláíró kulcsok",
+  "toast.settingsLoad": "Nem sikerült beolvasni a frissítési beállításokat: {error}",
+  "toast.settingsSave": "Nem sikerült menteni a frissítési beállításokat: {error}"
 }

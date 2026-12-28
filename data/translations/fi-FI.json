@@ -163,5 +163,17 @@
   "mirrors.failed": "Peilien päivitys ei onnistunut.",
   "keyring.menu": "Korjaa allekirjoitusavaimet",
   "keyring.title": "Korjataanko allekirjoitusavaimet?",
-  "keyring.body": "Jokainen järjestelmän asentama paketti tarkistetaan näillä avaimilla. Avaimet rakennetaan uudelleen koneella jo olevista avaintiedostoista. Yhtään pakettia ei lisätä eikä poisteta."
+  "keyring.body": "Jokainen järjestelmän asentama paketti tarkistetaan näillä avaimilla. Avaimet rakennetaan uudelleen koneella jo olevista avaintiedostoista. Yhtään pakettia ei lisätä eikä poisteta.",
+  "tabs.settings": "Asetukset",
+  "settings.updates": "Taustapäivitykset",
+  "settings.updatesBody": "Etsi pakettipäivityksiä taustalla, kun olet kirjautuneena sisään.",
+  "settings.enabled": "Tarkista päivitykset automaattisesti",
+  "settings.enabledBody": "Suorita päivitystarkistus alla olevan aikataulun mukaan.",
+  "settings.interval": "Tarkistusväli",
+  "settings.intervalBody": "Tuntia taustatarkistusten välillä.",
+  "settings.time": "Tarkistusaika",
+  "settings.timeBody": "Paikallinen kellonaika tarkistukselle (24 tunnin muoto).",
+  "settings.keys": "Allekirjoitusavaimet",
+  "toast.settingsLoad": "Päivitysasetuksia ei voitu lukea: {error}",
+  "toast.settingsSave": "Päivitysasetuksia ei voitu tallentaa: {error}"
 }

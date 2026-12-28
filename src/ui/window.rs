@@ -1,11 +1,11 @@
-//! The window: header, view switcher, and the six pages.
+//! The window: header, view switcher, and the seven pages.
 
 use gtk::prelude::*;
 use libadwaita as adw;
 use libadwaita::prelude::*;
 
 use super::app::Ui;
-use super::{aur, browse, distro, dnd, firmware, installed, updates};
+use super::{aur, browse, distro, dnd, firmware, installed, settings, updates};
 use crate::i18n;
 use crate::txn::Txn;
 
@@ -136,12 +136,12 @@ pub fn build(app: &adw::Application, ui: &Ui, initial_page: Option<&str>) {
     close.add_css_class("window-close");
     close.set_tooltip_text(Some(&i18n::t("action.close")));
     close.set_action_name(Some("window.close"));
-    // The "⋯" menu: the app-level acts — repairing the mirrors, repairing the
-    // signing keys, About, and leaving. They are `app.` actions because the
-    // application, not this window, owns them: the window is one-shot, the
-    // process is not. A MenuButton over a hand-rolled popover, so the panel is
-    // the one GNOME draws identically everywhere, and the labels come from the
-    // catalogs like everything else.
+    // The "⋯" menu: the app-level acts — updating the mirrors, About, and
+    // leaving. They are `app.` actions because the application, not this
+    // window, owns them: the window is one-shot, the process is not. A
+    // MenuButton over a hand-rolled popover, so the panel is the one GNOME
+    // draws identically everywhere, and the labels come from the catalogs like
+    // everything else.
     let menu = gtk::MenuButton::builder()
         .icon_name("view-more-symbolic")
         .tooltip_text(i18n::t("mirrors.menu"))
@@ -149,11 +149,6 @@ pub fn build(app: &adw::Application, ui: &Ui, initial_page: Option<&str>) {
     menu.add_css_class("flat");
     let items = gtk::gio::Menu::new();
     items.append(Some(&i18n::t("mirrors.title")), Some("app.update-mirrors"));
-    // Both repairs of how pacman reaches its own data go first — one fixes
-    // where packages come from, the other fixes what their signatures are
-    // checked against — and a system that cannot sync or verify needs one of
-    // them before anything else here can work.
-    items.append(Some(&i18n::t("keyring.menu")), Some("app.fix-keyring"));
     items.append(Some(&i18n::t("about.label")), Some("app.about"));
     items.append(Some(&i18n::t("action.exit")), Some("app.quit"));
     menu.set_menu_model(Some(&items));
@@ -178,6 +173,7 @@ pub fn build(app: &adw::Application, ui: &Ui, initial_page: Option<&str>) {
     let (aur_page, aur_root) = aur::build(ui);
     let (firmware_page, firmware_root) = firmware::build(ui);
     let (updates_page, updates_root) = updates::build(ui);
+    let (settings_page, settings_root) = settings::build(ui);
     let page = stack.add_titled(
         &installed_root,
         Some("installed"),
@@ -207,6 +203,8 @@ pub fn build(app: &adw::Application, ui: &Ui, initial_page: Option<&str>) {
     let page = stack.add_titled(&updates_root, Some("updates"), &i18n::t("tabs.updates"));
     page.set_icon_name(Some("software-update-available-symbolic"));
     *ui.updates_tab.borrow_mut() = Some(page);
+    let page = stack.add_titled(&settings_root, Some("settings"), &i18n::t("tabs.settings"));
+    page.set_icon_name(Some("emblem-system-symbolic"));
 
     // Visiting a badged page is the acknowledgement: its dot clears, and
     // while the page is up no dot is raised for what is on screen.
@@ -270,6 +268,7 @@ pub fn build(app: &adw::Application, ui: &Ui, initial_page: Option<&str>) {
     *ui.distro.borrow_mut() = Some(distro_page);
     *ui.aur_page.borrow_mut() = Some(aur_page);
     *ui.firmware_page.borrow_mut() = Some(firmware_page);
+    *ui.settings_page.borrow_mut() = Some(settings_page);
     // The window is one-shot: closing it destroys it. Every slot `Ui`
     // keeps of this window's widgets belongs to it — clearing them here
     // is what makes a later double-click take the popup path again

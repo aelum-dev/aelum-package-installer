@@ -163,5 +163,17 @@
   "mirrors.failed": "미러를 갱신할 수 없습니다.",
   "keyring.menu": "서명 키 복구",
   "keyring.title": "서명 키를 복구할까요?",
-  "keyring.body": "이 시스템이 설치하는 모든 패키지는 이 키들로 확인합니다. 키는 이 컴퓨터에 이미 있는 키 파일로 다시 만듭니다. 패키지를 추가하거나 삭제하지 않습니다."
+  "keyring.body": "이 시스템이 설치하는 모든 패키지는 이 키들로 확인합니다. 키는 이 컴퓨터에 이미 있는 키 파일로 다시 만듭니다. 패키지를 추가하거나 삭제하지 않습니다.",
+  "tabs.settings": "설정",
+  "settings.updates": "백그라운드 업데이트",
+  "settings.updatesBody": "로그인한 동안 백그라운드에서 패키지 업데이트를 확인합니다.",
+  "settings.enabled": "자동으로 업데이트 확인",
+  "settings.enabledBody": "아래 일정에 따라 업데이트 확인을 실행합니다.",
+  "settings.interval": "확인 간격",
+  "settings.intervalBody": "백그라운드 확인 사이의 시간(시간).",
+  "settings.time": "확인 시간",
+  "settings.timeBody": "확인을 실행할 현지 시간(24시간 형식).",
+  "settings.keys": "서명 키",
+  "toast.settingsLoad": "업데이트 설정을 읽을 수 없습니다: {error}",
+  "toast.settingsSave": "업데이트 설정을 저장할 수 없습니다: {error}"
 }

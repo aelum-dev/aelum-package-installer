@@ -163,5 +163,17 @@
   "mirrors.failed": "Ne eblis ĝisdatigi la spegulojn.",
   "keyring.menu": "Ripari subskribajn ŝlosilojn",
   "keyring.title": "Ĉu ripari la subskribajn ŝlosilojn?",
-  "keyring.body": "Ĉiu pakaĵo, kiun ĉi tiu sistemo instalas, estas kontrolata kontraŭ tiuj ŝlosiloj. La ŝlosiloj estas rekonstruataj el la ŝlosildosieroj jam sur tiu maŝino. Neniu pakaĵo estas aldonata aŭ forigata."
+  "keyring.body": "Ĉiu pakaĵo, kiun ĉi tiu sistemo instalas, estas kontrolata kontraŭ tiuj ŝlosiloj. La ŝlosiloj estas rekonstruataj el la ŝlosildosieroj jam sur tiu maŝino. Neniu pakaĵo estas aldonata aŭ forigata.",
+  "tabs.settings": "Agordoj",
+  "settings.updates": "Fonaj ĝisdatigoj",
+  "settings.updatesBody": "Kontroli pakaĵajn ĝisdatigojn en fono dum vi estas ensalutinta.",
+  "settings.enabled": "Kontroli ĝisdatigojn aŭtomate",
+  "settings.enabledBody": "Ruli la ĝisdatigan kontrolon laŭ la horaro sube.",
+  "settings.interval": "Kontrola intervalo",
+  "settings.intervalBody": "Horoj inter fonaj kontroloj.",
+  "settings.time": "Kontrola horo",
+  "settings.timeBody": "Loka horo de la tago por la kontrolo (24-hora formato).",
+  "settings.keys": "Subskribaj ŝlosiloj",
+  "toast.settingsLoad": "Ne eblis legi la ĝisdatigajn agordojn: {error}",
+  "toast.settingsSave": "Ne eblis konservi la ĝisdatigajn agordojn: {error}"
 }

@@ -163,5 +163,17 @@
   "mirrors.failed": "无法更新镜像源。",
   "keyring.menu": "修复签名密钥",
   "keyring.title": "要修复签名密钥吗？",
-  "keyring.body": "此系统安装的每个软件包都会根据这些密钥进行校验。密钥将由这台计算机上已有的密钥文件重新生成。不会添加或移除任何软件包。"
+  "keyring.body": "此系统安装的每个软件包都会根据这些密钥进行校验。密钥将由这台计算机上已有的密钥文件重新生成。不会添加或移除任何软件包。",
+  "tabs.settings": "设置",
+  "settings.updates": "后台更新",
+  "settings.updatesBody": "登录时在后台检查软件包更新。",
+  "settings.enabled": "自动检查更新",
+  "settings.enabledBody": "按照以下计划运行更新检查。",
+  "settings.interval": "检查间隔",
+  "settings.intervalBody": "后台检查之间的间隔小时数。",
+  "settings.time": "检查时间",
+  "settings.timeBody": "执行检查的本地时间（24 小时制）。",
+  "settings.keys": "签名密钥",
+  "toast.settingsLoad": "无法读取更新设置：{error}",
+  "toast.settingsSave": "无法保存更新设置：{error}"
 }

@@ -45,6 +45,15 @@ pub struct PackageSnapshot {
     pub db_errors: Vec<String>,
 }
 
+/// The background update checker's preferences, as the service's
+/// `GetUpdateSettings` / `SetUpdateSettings` methods carry them.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct UpdateSettings {
+    pub enabled: bool,
+    pub interval_hours: u32,
+    pub time: String,
+}
+
 impl PackageSnapshot {
     pub fn db_fresh(&self) -> Option<SystemTime> {
         self.db_fresh_nanos
@@ -79,6 +88,24 @@ mod tests {
         let finished: TransactionEvent =
             serde_json::from_str(r#"{"type":"finished","code":7}"#).unwrap();
         assert_eq!(finished, TransactionEvent::Finished { code: 7 });
+    }
+
+    #[test]
+    fn update_settings_json_matches_the_service_shape() {
+        let settings: UpdateSettings =
+            serde_json::from_str(r#"{"enabled":false,"interval_hours":6,"time":"07:30"}"#).unwrap();
+        assert_eq!(
+            settings,
+            UpdateSettings {
+                enabled: false,
+                interval_hours: 6,
+                time: "07:30".into(),
+            }
+        );
+        assert_eq!(
+            serde_json::to_string(&settings).unwrap(),
+            r#"{"enabled":false,"interval_hours":6,"time":"07:30"}"#
+        );
     }
 
     #[test]

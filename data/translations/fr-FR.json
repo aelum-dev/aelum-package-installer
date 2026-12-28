@@ -163,5 +163,17 @@
   "mirrors.failed": "Impossible de mettre à jour les miroirs.",
   "keyring.menu": "Réparer les clés de signature",
   "keyring.title": "Réparer les clés de signature ?",
-  "keyring.body": "Chaque paquet installé par ce système est vérifié contre ces clés. Les clés sont reconstruites à partir des fichiers de clés déjà présents sur cette machine. Aucun paquet n'est ajouté ni supprimé."
+  "keyring.body": "Chaque paquet installé par ce système est vérifié contre ces clés. Les clés sont reconstruites à partir des fichiers de clés déjà présents sur cette machine. Aucun paquet n'est ajouté ni supprimé.",
+  "tabs.settings": "Paramètres",
+  "settings.updates": "Mises à jour en arrière-plan",
+  "settings.updatesBody": "Rechercher les mises à jour de paquets en arrière-plan pendant votre session.",
+  "settings.enabled": "Rechercher automatiquement les mises à jour",
+  "settings.enabledBody": "Exécuter la recherche de mises à jour selon le planning ci-dessous.",
+  "settings.interval": "Intervalle de vérification",
+  "settings.intervalBody": "Heures entre les vérifications en arrière-plan.",
+  "settings.time": "Heure de vérification",
+  "settings.timeBody": "Heure locale de la vérification (format 24 h).",
+  "settings.keys": "Clés de signature",
+  "toast.settingsLoad": "Impossible de lire les paramètres de mise à jour : {error}",
+  "toast.settingsSave": "Impossible d’enregistrer les paramètres de mise à jour : {error}"
 }

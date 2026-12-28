@@ -163,5 +163,17 @@
   "mirrors.failed": "Aynalar güncellenemedi.",
   "keyring.menu": "İmzalama anahtarlarını onar",
   "keyring.title": "İmzalama anahtarları onarılsın mı?",
-  "keyring.body": "Bu sistemin kurduğu her paket bu anahtarlara karşı denetlenir. Anahtarlar, bu makinede zaten bulunan anahtar dosyalarından yeniden kurulur. Hiçbir paket eklenmez veya kaldırılmaz."
+  "keyring.body": "Bu sistemin kurduğu her paket bu anahtarlara karşı denetlenir. Anahtarlar, bu makinede zaten bulunan anahtar dosyalarından yeniden kurulur. Hiçbir paket eklenmez veya kaldırılmaz.",
+  "tabs.settings": "Ayarlar",
+  "settings.updates": "Arka plan güncellemeleri",
+  "settings.updatesBody": "Oturum açıkken arka planda paket güncellemelerini denetle.",
+  "settings.enabled": "Güncellemeleri otomatik olarak denetle",
+  "settings.enabledBody": "Güncelleme denetimini aşağıdaki zamanlamaya göre çalıştır.",
+  "settings.interval": "Denetim aralığı",
+  "settings.intervalBody": "Arka plan denetimleri arasındaki saat sayısı.",
+  "settings.time": "Denetim saati",
+  "settings.timeBody": "Denetim için yerel günün saati (24 saat biçimi).",
+  "settings.keys": "İmzalama anahtarları",
+  "toast.settingsLoad": "Güncelleme ayarları okunamadı: {error}",
+  "toast.settingsSave": "Güncelleme ayarları kaydedilemedi: {error}"
 }

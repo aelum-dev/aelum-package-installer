@@ -2,7 +2,7 @@
 
 A package manager for the Aelum desktop: GTK4/libadwaita, one Rust crate.
 Binary `aelum-package-installer`, app ID `aelum.packageinstaller.Packages`.
-Six pages over one in-memory model of pacman's on-disk state:
+Seven pages over one in-memory model of pacman's on-disk state:
 
 - **Installed** — the packages the user chose (`%REASON%`, the `-Qe` view),
   each removable with its orphaned dependencies; the confirmation shows what
@@ -24,12 +24,17 @@ Six pages over one in-memory model of pacman's on-disk state:
   on success, a log dialog on failure, with the Refresh button spinning while it
   runs. Pressing Refresh always checks. The tab carries a badge when updates are
   waiting.
+- **Settings** — the background update checker's schedule (automatic checks,
+  interval in hours, local 24-hour check time) and the signing-key repair. The
+  schedule is stored by the `aelum-packages` service in
+  `~/.config/aelum/packages.json` and takes effect immediately.
 
 Opening a `.pkg.tar.zst` shows what it is and offers Install or Extract through
 the same flow — the Extract lands the contents in a folder named after the
 package, beside the file. Launching with `--open updates` (or `--updates`)
 opens the manager on the Updates page; the package service's tray icon uses
-that when clicked. This crate is the GTK frontend only: the package
+that when clicked, and the tray menu's Settings item opens `--open settings`.
+This crate is the GTK frontend only: the package
 state comes from the `aelum-packages` session service (`dev.aelum.Packages`
 over D-Bus), and every privileged operation — install, remove, refresh,
 upgrade, local files, mirror rewrite, firmware write, keyring repair — runs

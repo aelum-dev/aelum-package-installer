@@ -163,5 +163,17 @@
   "mirrors.failed": "Kunne ikke oppdatere speilerne.",
   "keyring.menu": "Reparer signeringsnøklene",
   "keyring.title": "Reparere signeringsnøklene?",
-  "keyring.body": "Hver pakke systemet installerer sjekkes mot disse nøklene. Nøklene bygges på nytt fra nøkkelfilene som allerede er på denne maskinen. Ingen pakker legges til eller fjernes."
+  "keyring.body": "Hver pakke systemet installerer sjekkes mot disse nøklene. Nøklene bygges på nytt fra nøkkelfilene som allerede er på denne maskinen. Ingen pakker legges til eller fjernes.",
+  "tabs.settings": "Innstillinger",
+  "settings.updates": "Bakgrunnsoppdateringer",
+  "settings.updatesBody": "Se etter pakkeoppdateringer i bakgrunnen mens du er pålogget.",
+  "settings.enabled": "Se automatisk etter oppdateringer",
+  "settings.enabledBody": "Kjør oppdateringssjekken etter tidsplanen nedenfor.",
+  "settings.interval": "Sjekkintervall",
+  "settings.intervalBody": "Timer mellom bakgrunnssjekker.",
+  "settings.time": "Sjekketid",
+  "settings.timeBody": "Lokal tid på døgnet for sjekken (24-timersformat).",
+  "settings.keys": "Signeringsnøkler",
+  "toast.settingsLoad": "Kunne ikke lese oppdateringsinnstillingene: {error}",
+  "toast.settingsSave": "Kunne ikke lagre oppdateringsinnstillingene: {error}"
 }

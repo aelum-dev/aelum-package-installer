@@ -61,12 +61,16 @@ installs ship it preinstalled. Updates still come from the repo.
 - `src/vercmp.rs` — rpmvercmp + epoch, hand-written. **No GTK, no alpm.**
 - `src/progress.rs` — transaction progress: the phase bands per verb, and reading
   pacman's output into honest counts (`Track`). **No GTK.**
+- `src/settings.rs` — the Settings page's pure model: interval bounds, 24-hour
+  `CheckTime` parse/format, and conversion to/from the service's update-settings
+  wire shape. **No GTK, no D-Bus.**
 - `src/txn.rs` — maps the app's transaction types onto service requests and
   streams the service's events back into the log dialog.
 - `src/ui/` — thin: `app.rs` is the shared state (`Ui`), the transaction gate
-  and the AUR/firmware search-and-job entry points, `window.rs` the six-page
+  and the AUR/firmware search-and-job entry points, `window.rs` the seven-page
   `ViewStack`,
-  one module per page, `dialog`/`txnlog`/`fileopen`/`mirrors` the dialogs (all shown
+  one module per page (`settings.rs` is the service schedule and keyring
+  repair), `dialog`/`txnlog`/`fileopen`/`mirrors` the dialogs (all shown
   through `Ui::present_dialog`: over the window, or alone as a popup — the
   double-click shape), `dnd` the window's drop target (dropping a package file
   opens the file-open flow, the shared desktop shape).
@@ -388,18 +392,31 @@ the same service transaction path, so the build streams into one log dialog.
 - **The manager can open straight on a page.** `--open PAGE` (parsed in
   `main.rs`, plus the `--updates` alias) switches an already-running window
   through `Ui::show_page` or builds the window on that page; the tray Updater
-  icon opens `aelum-package-installer --open updates`. Because the app handles
-  both files and command lines, the command-line handler also forwards file
-  arguments to the same open/popup flow.
-- **Tab order Installed · Browse · Aelum · AUR · Firmware · Updates.** Aelum
-  lists the `[aelum]` repo's packages that are not installed yet — the
-  distribution channel as a page; installing one moves it to Installed.
-  Firmware sits last among the ways to change the system and keeps the AUR
-  tab's silence: its answer is a claim about someone else's server, so it has
-  no dot and no startup query either — a press refreshes and lists in one go.
-  Updates is last because it is the page you go to when something is waiting,
-  and its `needs-attention` badge is the only update signal — the Installed
-  page has no banner, a count there was the same fact twice.
+  icon opens `aelum-package-installer --open updates`, and its tray menu's
+  Settings item opens `aelum-package-installer --open settings`. Because the
+  app handles both files and command lines, the command-line handler also
+  forwards file arguments to the same open/popup flow.
+- **Tab order Installed · Browse · Aelum · AUR · Firmware · Updates ·
+  Settings.** Aelum lists the `[aelum]` repo's packages that are not installed
+  yet — the distribution channel as a page; installing one moves it to
+  Installed. Firmware sits last among the ways to change the system and keeps
+  the AUR tab's silence: its answer is a claim about someone else's server, so
+  it has no dot and no startup query either — a press refreshes and lists in
+  one go. Updates is the last package page because it is the page you go to
+  when something is waiting, and its `needs-attention` badge is the only update
+  signal — the Installed page has no banner, a count there was the same fact
+  twice. Settings follows as the utility page.
+- **The Settings page edits the package service, never the file.** It carries
+  the background update checker's schedule — an automatic-checks switch, the
+  interval in hours (1..720), and the 24-hour local check time, shown as two
+  zero-padded spin buttons — and the signing-key repair that moved here from
+  the "⋯" menu (same confirm, same polkit action). Values arrive through
+  `GetUpdateSettings` on a worker and are saved back through
+  `SetUpdateSettings`; the service writes `packages.json` through
+  `aelum-config` (preserving unrelated keys) and reschedules the running
+  checker immediately. Controls stay insensitive until the saved values load
+  so a press can never overwrite them with defaults first; every write error
+  is a toast.
 - **The Firmware page's Check sits below its words.** While the page has no
   rows, the status page's centered child holds them: the title and
   description, and under them the one Check button — the answer's place and
@@ -586,20 +603,12 @@ the same service transaction path, so the build streams into one log dialog.
   and silently answer the virtual forever after), then the requested names
   Explicit — one job, one log (`txn::run_all`). A single candidate or an
   already-installed provider is never asked about — pacman would not ask either.
-- **The "⋯" menu holds the app-level acts** — Update mirrors, Repair signing
-  keys, About, Exit —
+- **The "⋯" menu holds the app-level acts** — Update mirrors, About, Exit —
   and they are `app.` actions because the manager's window is one-shot while
-  the acts outlive it. The two repairs come first: both fix how pacman reaches
-  its own data (where packages come from, and what their signatures are checked
-  against), and a system that cannot sync needs one of them before anything
-  else on the menu can work. Repair signing keys is the cheap shape of the same
-  rule the transactions hold — one `dialog::confirm` naming the act, then the
-  ordinary log dialog through the one polkit action; it is not destructive, so
-  the button is suggested rather than destructive, and it takes no page because
-  it has no list to show first. About is the stock `AdwAboutDialog` (the icon button's
+  the acts outlive it. About is the stock `AdwAboutDialog` (the icon button's
   old job); its entry reuses `about.label`, and it parents to the open window
-  because only the menu reaches it, and the menu lives in that window.
-  Update mirrors asks its one question over the installer's
+  because only the menu reaches it, and the menu lives in that window. Update
+  mirrors asks its one question over the installer's
   region table (`countries.rs`: its 73 countries + Worldwide, first),
   fuzzy-filtered by a search entry — AdwComboRow's built-in search is
   substring-only and its custom-match hook is not bound in libadwaita 0.9,

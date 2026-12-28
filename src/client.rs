@@ -5,7 +5,7 @@ use std::future::Future;
 use zbus::proxy::CacheProperties;
 use zbus::Connection;
 
-use crate::protocol::{PackageSnapshot, TransactionEvent, TransactionRequest};
+use crate::protocol::{PackageSnapshot, TransactionEvent, TransactionRequest, UpdateSettings};
 
 /// A thin synchronous handle over the package service.
 #[derive(Clone)]
@@ -64,6 +64,36 @@ impl PackagesClient {
         })??;
         serde_json::from_str(&json)
             .map_err(|err| format!("could not read the package snapshot: {err}"))
+    }
+
+    /// The background update checker's saved preferences.
+    pub fn update_settings(&self) -> Result<UpdateSettings, String> {
+        let address = self.address.clone();
+        let json = Self::block_on(async move {
+            let connection = session_connection(address.as_deref()).await?;
+            let proxy = packages_proxy(&connection).await?;
+            proxy
+                .get_update_settings()
+                .await
+                .map_err(|err| dbus_error("could not read the update settings", &err))
+        })??;
+        serde_json::from_str(&json)
+            .map_err(|err| format!("could not read the update settings: {err}"))
+    }
+
+    /// Save new update-check preferences and apply them to the running checker.
+    pub fn set_update_settings(&self, settings: &UpdateSettings) -> Result<(), String> {
+        let json = serde_json::to_string(settings)
+            .map_err(|err| format!("could not serialize the update settings: {err}"))?;
+        let address = self.address.clone();
+        Self::block_on(async move {
+            let connection = session_connection(address.as_deref()).await?;
+            let proxy = packages_proxy(&connection).await?;
+            proxy
+                .set_update_settings(&json)
+                .await
+                .map_err(|err| dbus_error("could not save the update settings", &err))
+        })?
     }
 
     /// Run one transaction job (one or more ordered steps) and stream its
@@ -147,6 +177,12 @@ fn dbus_error(action: &str, err: &zbus::Error) -> String {
 trait Packages {
     #[zbus(name = "GetPackageSnapshot")]
     fn get_package_snapshot(&self) -> zbus::Result<String>;
+
+    #[zbus(name = "GetUpdateSettings")]
+    fn get_update_settings(&self) -> zbus::Result<String>;
+
+    #[zbus(name = "SetUpdateSettings")]
+    fn set_update_settings(&self, settings_json: &str) -> zbus::Result<()>;
 
     #[zbus(name = "StartTransaction")]
     fn start_transaction(&self, request_json: &str) -> zbus::Result<u64>;

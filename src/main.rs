@@ -1,11 +1,11 @@
 //! Packages — a package manager for the Aelum desktop.
 //!
-//! Six pages over one in-memory model: the explicitly-installed packages
+//! Seven pages over one in-memory model: the explicitly-installed packages
 //! (with a real uninstall), everything the configured sync repositories and
 //! the distro's own `[aelum]` repository carry (searched, installed), the AUR
 //! (searched when asked, built on this machine), device firmware (checked
-//! through fwupd when asked, written when confirmed), and the pending
-//! updates. At
+//! through fwupd when asked, written when confirmed), the pending updates, and
+//! the package service settings. At
 //! startup the model is read and, unless the databases were last checked
 //! minutes ago ([`cache`]), a database refresh checks for updates — quiet on
 //! success, a log dialog on failure. A `.pkg.tar.zst` double-clicked in a
@@ -31,6 +31,7 @@ mod model;
 mod progress;
 mod protocol;
 mod remote;
+mod settings;
 mod txn;
 mod ui;
 mod vercmp;
@@ -130,23 +131,15 @@ fn main() -> gtk::glib::ExitCode {
 
     // The "⋯" menu's owners (window.rs). Application actions, not window
     // actions: the manager's window is one-shot, and the acts — the mirror
-    // update, the keyring repair, About, and leaving — outlive any single
-    // window. The application handle arrives as the callback's own argument,
-    // so no closure has to keep one.
+    // update, About, and leaving — outlive any single window. The application
+    // handle arrives as the callback's own argument, so no closure has to keep
+    // one.
     app.add_action_entries([
         {
             let ui = Rc::clone(&ui);
             gtk::gio::ActionEntry::builder("update-mirrors")
                 .activate(move |_app: &adw::Application, _action, _parameter| {
                     ui.update_mirrors();
-                })
-                .build()
-        },
-        {
-            let ui = Rc::clone(&ui);
-            gtk::gio::ActionEntry::builder("fix-keyring")
-                .activate(move |_app: &adw::Application, _action, _parameter| {
-                    ui.fix_keyring();
                 })
                 .build()
         },

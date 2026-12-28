@@ -40,7 +40,7 @@ pub struct Ui {
     /// The application handle, kept so the popup flow can hold the process
     /// alive while its parentless dialogs are up ([`Ui::present_dialog`]).
     pub app: Rc<RefCell<Option<adw::Application>>>,
-    /// The six-page ViewStack; kept so an external `--open updates` can
+    /// The seven-page ViewStack; kept so an external `--open updates` can
     /// switch an already-open window to the page without rebuilding it.
     pub view_stack: Rc<RefCell<Option<adw::ViewStack>>>,
     pub model: Rc<RefCell<Option<Rc<Model>>>>,
@@ -50,6 +50,8 @@ pub struct Ui {
     pub browse: Rc<RefCell<Option<super::browse::Page>>>,
     pub distro: Rc<RefCell<Option<super::distro::Page>>>,
     pub aur_page: Rc<RefCell<Option<super::aur::Page>>>,
+    /// The Settings page's handles (the service schedule and keyring repair).
+    pub settings_page: Rc<RefCell<Option<super::settings::Page>>>,
     /// The Updates tab, for the needs-attention badge, and whether the
     /// user is looking at it right now (no badge for what is on screen).
     pub updates_tab: Rc<RefCell<Option<adw::ViewStackPage>>>,
@@ -124,6 +126,7 @@ impl Ui {
             browse: Rc::new(RefCell::new(None)),
             distro: Rc::new(RefCell::new(None)),
             aur_page: Rc::new(RefCell::new(None)),
+            settings_page: Rc::new(RefCell::new(None)),
             updates_tab: Rc::new(RefCell::new(None)),
             on_updates_page: Rc::new(Cell::new(false)),
             aelum_tab: Rc::new(RefCell::new(None)),
@@ -225,6 +228,7 @@ impl Ui {
         *self.distro.borrow_mut() = None;
         *self.aur_page.borrow_mut() = None;
         *self.firmware_page.borrow_mut() = None;
+        *self.settings_page.borrow_mut() = None;
         *self.updates_tab.borrow_mut() = None;
         *self.aelum_tab.borrow_mut() = None;
         *self.refresh.borrow_mut() = None;
@@ -409,15 +413,14 @@ impl Ui {
         super::mirrors::show(self);
     }
 
-    /// The "⋯" menu's keyring repair. pacman checks every package's signature
+    /// The Settings page's keyring repair. pacman checks every package's signature
     /// against the keys under `/etc/pacman.d/gnupg`, and on a system that has
     /// not been updated in months they can be too old for what the mirrors
     /// sign now — or that directory can have been left unreadable by a
     /// transaction that died. Both end as "invalid or corrupted package (PGP
     /// signature)", and neither is a package problem, so the act is offered
-    /// beside the mirror repair rather than as an install. It asks first: the
-    /// run is root's, and `--init` generates a signing key when the keyring
-    /// holds none.
+    /// on Settings. It asks first: the run is root's, and `--init` generates a
+    /// signing key when the keyring holds none.
     pub fn fix_keyring(&self) {
         let ui = self.clone();
         super::dialog::confirm(

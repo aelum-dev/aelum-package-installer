@@ -1,4 +1,4 @@
-//! The GTK shell: shared state (`app`), the window, the six pages, the
+//! The GTK shell: shared state (`app`), the window, the seven pages, the
 //! dialogs, and the window's drop target. UI state lives on the GTK main
 //! thread; only the model loading and the transaction output cross threads
 //! (channels into this thread).
@@ -13,6 +13,7 @@ mod fileopen;
 mod firmware;
 mod installed;
 mod mirrors;
+mod settings;
 mod txnlog;
 mod updates;
 pub(crate) mod window;

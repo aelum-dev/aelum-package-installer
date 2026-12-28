@@ -347,6 +347,7 @@ mod tests {
             "tabs.aelum",
             "tabs.aur",
             "tabs.updates",
+            "tabs.settings",
             "header.refresh",
             "updates.fresh",
             "about.label",
@@ -459,6 +460,17 @@ mod tests {
             "keyring.menu",
             "keyring.title",
             "keyring.body",
+            "settings.updates",
+            "settings.updatesBody",
+            "settings.enabled",
+            "settings.enabledBody",
+            "settings.interval",
+            "settings.intervalBody",
+            "settings.time",
+            "settings.timeBody",
+            "settings.keys",
+            "toast.settingsLoad",
+            "toast.settingsSave",
         ] {
             assert!(english.contains_key(key), "en-US.json is missing {key}");
         }

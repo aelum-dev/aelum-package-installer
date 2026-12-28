@@ -163,5 +163,17 @@
   "mirrors.failed": "Không thể cập nhật các máy chủ gương.",
   "keyring.menu": "Sửa các khóa ký",
   "keyring.title": "Sửa các khóa ký?",
-  "keyring.body": "Mọi gói mà hệ thống này cài đặt đều được kiểm tra dựa trên các khóa này. Các khóa được dựng lại từ các tệp khóa đã có trên máy này. Không có gói nào được thêm hay gỡ bỏ."
+  "keyring.body": "Mọi gói mà hệ thống này cài đặt đều được kiểm tra dựa trên các khóa này. Các khóa được dựng lại từ các tệp khóa đã có trên máy này. Không có gói nào được thêm hay gỡ bỏ.",
+  "tabs.settings": "Cài đặt",
+  "settings.updates": "Cập nhật chạy nền",
+  "settings.updatesBody": "Kiểm tra cập nhật gói trong nền khi bạn đã đăng nhập.",
+  "settings.enabled": "Tự động kiểm tra cập nhật",
+  "settings.enabledBody": "Chạy kiểm tra cập nhật theo lịch bên dưới.",
+  "settings.interval": "Khoảng thời gian kiểm tra",
+  "settings.intervalBody": "Số giờ giữa các lần kiểm tra chạy nền.",
+  "settings.time": "Thời gian kiểm tra",
+  "settings.timeBody": "Giờ địa phương trong ngày để kiểm tra (định dạng 24 giờ).",
+  "settings.keys": "Khóa ký",
+  "toast.settingsLoad": "Không thể đọc cài đặt cập nhật: {error}",
+  "toast.settingsSave": "Không thể lưu cài đặt cập nhật: {error}"
 }
