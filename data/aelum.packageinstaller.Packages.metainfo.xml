@@ -33,6 +33,16 @@
     <binary>aelum-package-installer</binary>
   </provides>
   <releases>
+    <release version="0.11.0" date="2026-12-29">
+      <description>
+        <ul>
+          <li>New Settings page: control the background update check (on/off, interval, and time of day) and see the last and next automatic checks</li>
+          <li>Maintenance actions on the Settings page: Check for updates now, Update mirrors, and Repair signing keys</li>
+          <li>Repair signing keys now also updates archlinux-keyring from the mirrors so newer signing keys are picked up (needs an internet connection; no other packages are changed)</li>
+          <li>Open straight to a page from the command line with --open PAGE (or --updates), so the tray updater opens the Updates page</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.10.0" date="2026-12-28">
       <description>
         <ul>
