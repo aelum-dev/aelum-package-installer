@@ -488,13 +488,17 @@ the same service transaction path, so the build streams into one log dialog.
   returns every package, so the documentation half is one search away on Browse.
 - **The startup check is a cache read, not a ritual.** `Ui::auto_check` only
   arms it; `Ui::maybe_auto_check` decides it when the first model load answers,
-  because that read is the only thing holding the databases' mtimes. Databases
-  younger than `cache::MAX_AGE` (10 min) — by the record of the last successful
-  check or by the files themselves, whichever is newer — and the window opens on
-  what it already has: no polkit prompt, no network, no "refresh in progress"
-  page. The **manual press is never gated** (asking for a check is asking for
-  one), a failed check is never recorded (an offline system asks again next
-  launch), and nothing else re-arms it.
+  because that read is the only thing holding the database freshness evidence.
+  Databases younger than `cache::MAX_AGE` (10 min) — by the record of the last
+  successful check, the files themselves, or the fresh check database and
+  completion time the package service's background updater serves in the
+  snapshot, whichever is newer — and the window opens on what it already has:
+  no polkit prompt, no network, no "refresh in progress" page. Opening from the
+  update notification therefore shows the updates the service already found
+  instead of syncing the system database again. The **manual press is never
+  gated** (asking for a check is asking for one), a failed check is never
+  recorded (an offline system asks again next launch), and nothing else
+  re-arms it.
 - **A successful refresh is quiet.** Startup and manual Refresh spin the header
   button, cover the tab content with a "refresh in progress" page, refresh the
   pages, and (manual only) toast; only a failure opens the log dialog. A modal
