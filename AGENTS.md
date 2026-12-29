@@ -234,10 +234,15 @@ lines degrades the bar to phase-creep — which is why the bar must never invent
 - **A pre-transaction hook's `(1/1)` arrives before `:: Processing package changes...`** and
   belongs to neither the package count nor the Hooks band — counting it there moves the bar past
   work that has not happened.
-- Per-verb openings: `-Syu` adds `:: Synchronizing package databases...` and `:: Starting full
-  system upgrade...` (and ` there is nothing to do` when there is nothing); `-Rns` opens with
+- Per-verb openings: `-Syu` and the `-Sy --needed` repository install verbs add
+  `:: Synchronizing package databases...` (`-Syu` also `:: Starting full system upgrade...`;
+  ` there is nothing to do` when there is nothing); `-Rns` opens with
   `checking dependencies...` and `:: Do you want to remove these packages? [Y/n]`; `-U` opens
   with `loading packages...`. `--noconfirm` answers the prompts, so they are not phases.
+- **Repository installs sync first (`-Sy --needed`).** The package service snapshot can come from
+  the background updater's fresher check database; installing from that view against an older
+  system database would make pacman answer "there is nothing to do" and leave the displayed
+  update uninstalled. The install verb refreshes the system database in the same privileged run.
 
 ## Measured facts about the AUR
 

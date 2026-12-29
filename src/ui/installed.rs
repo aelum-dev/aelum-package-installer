@@ -195,7 +195,7 @@ fn unremovable_text(reason: Unremovable, name: &str) -> String {
 }
 
 /// The Uninstall / Update button. Uninstall confirms with the two facts that
-/// can change the answer; Update just runs `pacman -S --needed` for that name.
+/// can change the answer; Update just runs `pacman -Sy --needed` for that name.
 /// The button is returned so a caller can make it insensitive.
 fn add_button(
     row: &adw::ActionRow,

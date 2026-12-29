@@ -236,8 +236,10 @@ pub(crate) fn make_row(ui: &Ui, entry: &crate::model::Entry) -> adw::ActionRow {
                     &details,
                     &button_label,
                     false,
-                    // `pacman -S --needed` is both verbs: a fresh install
-                    // or the one newer version the model found.
+                    // `pacman -Sy --needed` is both verbs: a fresh install
+                    // or the one newer version the model found, refreshing
+                    // the system database if the model read the updater's
+                    // fresher check database.
                     move || ui2.start_txn(Txn::Install(vec![name2])),
                 );
             });

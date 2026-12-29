@@ -119,17 +119,17 @@ fn bands(verb: Verb) -> Vec<Band> {
     // do not. (Anchored on the captured fixtures: a real install spends
     // its wall clock in Retrieve and Process.)
     let table: &[(Phase, f64, f64)] = match verb {
-        Verb::Install | Verb::File => &[
-            (Phase::Resolve, 0.00, 0.08),
-            (Phase::Retrieve, 0.08, 0.45),
+        Verb::Install | Verb::Upgrade => &[
+            (Phase::Sync, 0.00, 0.05),
+            (Phase::Resolve, 0.05, 0.12),
+            (Phase::Retrieve, 0.12, 0.45),
             (Phase::Check, 0.45, 0.55),
             (Phase::Process, 0.55, 0.85),
             (Phase::Hooks, 0.85, 1.00),
         ],
-        Verb::Upgrade => &[
-            (Phase::Sync, 0.00, 0.05),
-            (Phase::Resolve, 0.05, 0.12),
-            (Phase::Retrieve, 0.12, 0.45),
+        Verb::File => &[
+            (Phase::Resolve, 0.00, 0.08),
+            (Phase::Retrieve, 0.08, 0.45),
             (Phase::Check, 0.45, 0.55),
             (Phase::Process, 0.55, 0.85),
             (Phase::Hooks, 0.85, 1.00),
@@ -587,6 +587,16 @@ mod tests {
         assert_eq!(t.phase(), Phase::Hooks);
         assert_eq!(t.counts(), Some((3, 3)), "three post-transaction hooks");
         assert_eq!(t.fraction(), 1.0);
+    }
+
+    #[test]
+    fn a_repository_install_starts_with_the_sync_phase() {
+        let mut t = Track::new(Verb::Install);
+        t.feed(":: Synchronizing package databases...");
+        assert_eq!(t.phase(), Phase::Sync);
+        t.feed(" core is up to date");
+        t.feed("resolving dependencies...");
+        assert_eq!(t.phase(), Phase::Resolve);
     }
 
     #[test]
