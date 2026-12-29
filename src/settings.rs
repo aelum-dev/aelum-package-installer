@@ -4,7 +4,7 @@
 
 use crate::protocol::UpdateSettings;
 
-/// Shortest configurable interval, matching `aelum-config::packages`.
+/// Hours between checks: exact bounds and default for the service's config.
 pub const MIN_INTERVAL_HOURS: u32 = 1;
 /// Longest configurable interval (thirty days), matching `aelum-config`.
 pub const MAX_INTERVAL_HOURS: u32 = 24 * 30;
@@ -13,6 +13,68 @@ pub const DEFAULT_INTERVAL_HOURS: u32 = 24;
 /// The default local check time: noon.
 pub const DEFAULT_HOUR: u8 = 12;
 pub const DEFAULT_MINUTE: u8 = 0;
+
+/// The fixed intervals the Settings page offers in its dropdown. Every one is
+/// whole hours, so the service anchors all of them to the local check time.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum IntervalPreset {
+    Hours6,
+    Hours12,
+    Hours24,
+    Days3,
+    Week1,
+    Month1,
+}
+
+impl IntervalPreset {
+    /// Dropdown order, shortest to longest.
+    pub const ALL: [Self; 6] = [
+        Self::Hours6,
+        Self::Hours12,
+        Self::Hours24,
+        Self::Days3,
+        Self::Week1,
+        Self::Month1,
+    ];
+
+    pub fn hours(self) -> u32 {
+        match self {
+            Self::Hours6 => 6,
+            Self::Hours12 => 12,
+            Self::Hours24 => 24,
+            Self::Days3 => 3 * 24,
+            Self::Week1 => 7 * 24,
+            Self::Month1 => 30 * 24,
+        }
+    }
+
+    pub fn label_key(self) -> &'static str {
+        match self {
+            Self::Hours6 => "settings.interval6Hours",
+            Self::Hours12 => "settings.interval12Hours",
+            Self::Hours24 => "settings.interval24Hours",
+            Self::Days3 => "settings.interval3Days",
+            Self::Week1 => "settings.intervalWeek",
+            Self::Month1 => "settings.intervalMonth",
+        }
+    }
+
+    pub fn index(self) -> usize {
+        Self::ALL
+            .iter()
+            .position(|preset| *preset == self)
+            .unwrap_or(0)
+    }
+
+    /// The closest preset for a saved interval (a hand-edited config value
+    /// outside the list still shows a valid dropdown choice).
+    pub fn nearest(hours: u32) -> Self {
+        Self::ALL
+            .into_iter()
+            .min_by_key(|preset| preset.hours().abs_diff(hours))
+            .unwrap_or(Self::Hours24)
+    }
+}
 
 /// A local wall-clock time of day on the 24-hour clock.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -88,6 +150,8 @@ impl Preferences {
             enabled: self.enabled,
             interval_hours: clamp_interval(self.interval_hours),
             time: self.time.format(),
+            last_check: None,
+            next_check: None,
         }
     }
 }
@@ -131,6 +195,8 @@ mod tests {
             enabled: false,
             interval_hours: 6,
             time: "07:30".into(),
+            last_check: None,
+            next_check: None,
         };
         let prefs = Preferences::from_wire(wire.clone());
         assert_eq!(
@@ -150,6 +216,8 @@ mod tests {
             enabled: true,
             interval_hours: 999,
             time: "not a time".into(),
+            last_check: None,
+            next_check: None,
         });
         assert_eq!(broken.interval_hours, MAX_INTERVAL_HOURS);
         assert_eq!(broken.time, CheckTime::default());
@@ -158,9 +226,25 @@ mod tests {
                 enabled: true,
                 interval_hours: 0,
                 time: "12:00".into(),
+                last_check: None,
+                next_check: None,
             })
             .interval_hours,
             MIN_INTERVAL_HOURS
         );
+    }
+
+    #[test]
+    fn presets_cover_the_dropdown_and_map_saved_intervals() {
+        let hours: Vec<u32> = IntervalPreset::ALL.iter().map(|p| p.hours()).collect();
+        assert_eq!(hours, [6, 12, 24, 72, 168, 720]);
+        for (index, preset) in IntervalPreset::ALL.into_iter().enumerate() {
+            assert_eq!(preset.index(), index);
+            assert_eq!(IntervalPreset::nearest(preset.hours()), preset);
+            assert!(preset.label_key().starts_with("settings.interval"));
+        }
+        assert_eq!(IntervalPreset::nearest(1), IntervalPreset::Hours6);
+        assert_eq!(IntervalPreset::nearest(48), IntervalPreset::Hours24);
+        assert_eq!(IntervalPreset::nearest(720), IntervalPreset::Month1);
     }
 }

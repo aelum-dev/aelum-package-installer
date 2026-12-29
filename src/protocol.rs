@@ -52,6 +52,14 @@ pub struct UpdateSettings {
     pub enabled: bool,
     pub interval_hours: u32,
     pub time: String,
+    /// Last completed automatic check (Unix seconds), read-only status from
+    /// the service (older services omit it).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_check: Option<i64>,
+    /// Next scheduled automatic check (Unix seconds), read-only status from
+    /// the service (`None` while periodic checks are off or on older services).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub next_check: Option<i64>,
 }
 
 impl PackageSnapshot {
@@ -72,10 +80,8 @@ mod tests {
         })
         .unwrap();
         assert_eq!(install, r#"{"action":"install","packages":["htop"]}"#);
-        let mirrors = serde_json::to_string(&TransactionRequest::UpdateMirrors {
-            country: None,
-        })
-        .unwrap();
+        let mirrors =
+            serde_json::to_string(&TransactionRequest::UpdateMirrors { country: None }).unwrap();
         assert_eq!(mirrors, r#"{"action":"update_mirrors","country":null}"#);
         let event: TransactionEvent =
             serde_json::from_str(r#"{"type":"line","line":"hello"}"#).unwrap();
@@ -100,12 +106,20 @@ mod tests {
                 enabled: false,
                 interval_hours: 6,
                 time: "07:30".into(),
+                last_check: None,
+                next_check: None,
             }
         );
         assert_eq!(
             serde_json::to_string(&settings).unwrap(),
             r#"{"enabled":false,"interval_hours":6,"time":"07:30"}"#
         );
+        let with_status: UpdateSettings = serde_json::from_str(
+            r#"{"enabled":true,"interval_hours":6,"time":"12:00","last_check":100,"next_check":200}"#,
+        )
+        .unwrap();
+        assert_eq!(with_status.last_check, Some(100));
+        assert_eq!(with_status.next_check, Some(200));
     }
 
     #[test]

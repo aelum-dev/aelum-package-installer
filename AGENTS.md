@@ -61,9 +61,9 @@ installs ship it preinstalled. Updates still come from the repo.
 - `src/vercmp.rs` — rpmvercmp + epoch, hand-written. **No GTK, no alpm.**
 - `src/progress.rs` — transaction progress: the phase bands per verb, and reading
   pacman's output into honest counts (`Track`). **No GTK.**
-- `src/settings.rs` — the Settings page's pure model: interval bounds, 24-hour
-  `CheckTime` parse/format, and conversion to/from the service's update-settings
-  wire shape. **No GTK, no D-Bus.**
+- `src/settings.rs` — the Settings page's pure model: preset intervals,
+  bounds, 24-hour `CheckTime` parse/format, and conversion to/from the
+  service's update-settings wire shape. **No GTK, no D-Bus.**
 - `src/txn.rs` — maps the app's transaction types onto service requests and
   streams the service's events back into the log dialog.
 - `src/ui/` — thin: `app.rs` is the shared state (`Ui`), the transaction gate
@@ -414,9 +414,11 @@ the same service transaction path, so the build streams into one log dialog.
   signal — the Installed page has no banner, a count there was the same fact
   twice. Settings follows as the utility page.
 - **The Settings page edits the package service, never the file.** It carries
-  the background update checker's schedule — an automatic-checks switch, the
-  interval in hours (1..720), and the 24-hour local check time, shown as two
-  zero-padded spin buttons — and a Maintenance group with the three manual
+  the background update checker's schedule — an automatic-checks switch, a
+  preset interval dropdown (6 hours, 12 hours, 24 hours, 3 days, 1 week,
+  1 month), the 24-hour local check time — plus rows annotating the last
+  automatic check and the next scheduled one (from the service's status
+  fields), and a Maintenance group with the three manual
   acts: **Check for updates now** (`Txn::Refresh`, the same check as the
   header button), **Update mirrors** (the mirror picker dialog, moved here
   from the "⋯" menu), and the signing-key repair moved here from the "⋯" menu

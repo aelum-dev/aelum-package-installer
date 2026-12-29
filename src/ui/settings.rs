@@ -4,6 +4,7 @@
 
 use std::cell::Cell;
 use std::rc::Rc;
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use futures::StreamExt;
 use gtk::glib;
@@ -14,21 +15,41 @@ use libadwaita::prelude::*;
 use super::app::Ui;
 use crate::client::PackagesClient;
 use crate::i18n;
-use crate::settings::{self, CheckTime, Preferences};
+use crate::protocol::UpdateSettings;
+use crate::settings::{self, CheckTime, IntervalPreset, Preferences};
 use crate::txn::Txn;
 
 #[derive(Clone)]
 pub struct Page {
     enabled: adw::SwitchRow,
-    interval: adw::SpinRow,
+    interval: adw::ComboRow,
     hour: gtk::SpinButton,
     minute: gtk::SpinButton,
+    last_check: adw::ActionRow,
+    next_check: adw::ActionRow,
     /// Controls stay insensitive until the service's saved values arrive, so
     /// no edit can overwrite the config with built-in defaults first.
     loaded: Rc<Cell<bool>>,
     /// Loading the saved values fires the same change signals as a user edit;
     /// this guard keeps those from saving.
     applying: Rc<Cell<bool>>,
+    /// Only the newest status refresh may update the schedule annotation.
+    status_seq: Rc<Cell<u64>>,
+}
+
+fn unix_now() -> i64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |elapsed| {
+            i64::try_from(elapsed.as_secs()).unwrap_or(i64::MAX)
+        })
+}
+
+fn format_local_time(unix: i64) -> String {
+    glib::DateTime::from_unix_local(unix)
+        .and_then(|date| date.format("%x %X"))
+        .map(|text| text.to_string())
+        .unwrap_or_else(|_| unix.to_string())
 }
 
 pub fn build(ui: &Ui) -> (Page, adw::PreferencesPage) {
@@ -42,16 +63,18 @@ pub fn build(ui: &Ui) -> (Page, adw::PreferencesPage) {
         .title(i18n::t("settings.enabled"))
         .subtitle(i18n::t("settings.enabledBody"))
         .build();
-    let interval = adw::SpinRow::with_range(
-        f64::from(settings::MIN_INTERVAL_HOURS),
-        f64::from(settings::MAX_INTERVAL_HOURS),
-        1.0,
-    );
-    interval.set_digits(0);
-    interval.set_numeric(true);
-    interval.set_title(&i18n::t("settings.interval"));
-    interval.set_subtitle(&i18n::t("settings.intervalBody"));
-    interval.set_value(f64::from(settings::DEFAULT_INTERVAL_HOURS));
+    let interval_labels: Vec<String> = IntervalPreset::ALL
+        .iter()
+        .map(|preset| i18n::t(preset.label_key()))
+        .collect();
+    let interval_label_refs: Vec<&str> = interval_labels.iter().map(String::as_str).collect();
+    let interval_model = gtk::StringList::new(&interval_label_refs);
+    let interval = adw::ComboRow::builder()
+        .title(i18n::t("settings.interval"))
+        .subtitle(i18n::t("settings.intervalBody"))
+        .model(&interval_model)
+        .selected(IntervalPreset::nearest(settings::DEFAULT_INTERVAL_HOURS).index() as u32)
+        .build();
 
     let time_row = adw::ActionRow::builder()
         .title(i18n::t("settings.time"))
@@ -88,9 +111,20 @@ pub fn build(ui: &Ui) -> (Page, adw::PreferencesPage) {
     clock.append(&minute);
     time_row.add_suffix(&clock);
 
+    let last_check = adw::ActionRow::builder()
+        .title(i18n::t("settings.lastCheck"))
+        .subtitle("—")
+        .build();
+    let next_check = adw::ActionRow::builder()
+        .title(i18n::t("settings.nextCheck"))
+        .subtitle("—")
+        .build();
+
     updates_group.add(&enabled);
     updates_group.add(&interval);
     updates_group.add(&time_row);
+    updates_group.add(&last_check);
+    updates_group.add(&next_check);
     root.add(&updates_group);
 
     let maintenance_group = adw::PreferencesGroup::builder()
@@ -149,8 +183,11 @@ pub fn build(ui: &Ui) -> (Page, adw::PreferencesPage) {
         interval: interval.clone(),
         hour: hour.clone(),
         minute: minute.clone(),
+        last_check: last_check.clone(),
+        next_check: next_check.clone(),
         loaded: Rc::new(Cell::new(false)),
         applying: Rc::new(Cell::new(false)),
+        status_seq: Rc::new(Cell::new(0)),
     };
     page.set_sensitive(false);
 
@@ -162,7 +199,7 @@ pub fn build(ui: &Ui) -> (Page, adw::PreferencesPage) {
     {
         let page = page.clone();
         let ui = ui.clone();
-        interval.connect_value_notify(move |_| page.changed(&ui));
+        interval.connect_selected_notify(move |_| page.changed(&ui));
     }
     {
         let page = page.clone();
@@ -190,15 +227,13 @@ impl Page {
     fn preferences(&self) -> Preferences {
         let hour = u8::try_from(self.hour.value_as_int().clamp(0, 23)).unwrap_or(0);
         let minute = u8::try_from(self.minute.value_as_int().clamp(0, 59)).unwrap_or(0);
-        let hours = self.interval.value().round();
-        let interval = if hours.is_finite() && hours >= 1.0 {
-            hours as u32
-        } else {
-            settings::DEFAULT_INTERVAL_HOURS
-        };
+        let interval = IntervalPreset::ALL
+            .get(self.interval.selected() as usize)
+            .copied()
+            .unwrap_or(IntervalPreset::Hours24);
         Preferences {
             enabled: self.enabled.is_active(),
-            interval_hours: settings::clamp_interval(interval),
+            interval_hours: interval.hours(),
             time: CheckTime { hour, minute },
         }
     }
@@ -206,12 +241,34 @@ impl Page {
     fn apply(&self, prefs: Preferences) {
         self.applying.set(true);
         self.enabled.set_active(prefs.enabled);
-        self.interval.set_value(f64::from(prefs.interval_hours));
+        self.interval.set_selected(
+            IntervalPreset::nearest(settings::clamp_interval(prefs.interval_hours)).index() as u32,
+        );
         self.hour.set_value(f64::from(prefs.time.hour));
         self.minute.set_value(f64::from(prefs.time.minute));
         self.applying.set(false);
         self.set_sensitive(true);
         self.loaded.set(true);
+    }
+
+    fn apply_status(&self, wire: &UpdateSettings) {
+        let last = wire
+            .last_check
+            .map(format_local_time)
+            .unwrap_or_else(|| i18n::t("settings.neverChecked"));
+        self.last_check.set_subtitle(&last);
+        let next = if !wire.enabled {
+            i18n::t("settings.checksOff")
+        } else if let Some(next) = wire.next_check {
+            if next <= unix_now() {
+                i18n::t("settings.dueNow")
+            } else {
+                format_local_time(next)
+            }
+        } else {
+            "—".to_owned()
+        };
+        self.next_check.set_subtitle(&next);
     }
 
     /// Read the saved values on a worker so opening the manager never blocks
@@ -229,7 +286,38 @@ impl Page {
                 return;
             };
             match result {
-                Ok(wire) => page.apply(Preferences::from_wire(wire)),
+                Ok(wire) => {
+                    page.apply_status(&wire);
+                    page.apply(Preferences::from_wire(wire));
+                }
+                Err(err) => {
+                    ui.toast(&i18n::t_fmt("toast.settingsLoad", &[("error", &err)]));
+                }
+            }
+        });
+    }
+
+    /// The schedule annotation depends on the service's clock and last-check
+    /// record, so it is refreshed after every saved edit.
+    fn refresh_status(&self, ui: &Ui) {
+        let seq = self.status_seq.get().wrapping_add(1);
+        self.status_seq.set(seq);
+        let (tx, mut rx) = futures::channel::mpsc::unbounded();
+        std::thread::spawn(move || {
+            let result = PackagesClient::from_env().and_then(|client| client.update_settings());
+            let _ = tx.unbounded_send(result);
+        });
+        let page = self.clone();
+        let ui = ui.clone();
+        glib::MainContext::default().spawn_local(async move {
+            let Some(result) = rx.next().await else {
+                return;
+            };
+            if page.status_seq.get() != seq {
+                return;
+            }
+            match result {
+                Ok(wire) => page.apply_status(&wire),
                 Err(err) => {
                     ui.toast(&i18n::t_fmt("toast.settingsLoad", &[("error", &err)]));
                 }
@@ -242,10 +330,11 @@ impl Page {
             return;
         }
         let prefs = self.preferences();
-        if let Err(err) = PackagesClient::from_env()
+        match PackagesClient::from_env()
             .and_then(|client| client.set_update_settings(&prefs.to_wire()))
         {
-            ui.toast(&i18n::t_fmt("toast.settingsSave", &[("error", &err)]));
+            Ok(()) => self.refresh_status(ui),
+            Err(err) => ui.toast(&i18n::t_fmt("toast.settingsSave", &[("error", &err)])),
         }
     }
 }
